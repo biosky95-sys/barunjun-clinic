@@ -325,8 +325,8 @@ def generate_naver_blog_page(posts: list[dict]) -> None:
 <style>
 :root{{--green:#267a4a;--dark:#2d3d34;--muted:#68776f;--line:#e1e9e3;--mint:#eef8f2}}*{{box-sizing:border-box}}body{{margin:0;font-family:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--dark);line-height:1.7;word-break:keep-all}}a{{color:inherit;text-decoration:none}}.wrap{{width:min(980px,90%);margin:0 auto}}header{{border-bottom:1px solid #eef2ef}}.head{{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}}.brand{{font-size:19px;font-weight:900;color:var(--green)}}nav{{display:flex;gap:18px;font-size:12px;font-weight:800;color:#53665b}}.hero{{padding:58px 0 48px;background:var(--mint)}}.label,.kicker{{color:var(--green);font-size:10px;font-weight:900;letter-spacing:1px}}h1{{font-size:42px;line-height:1.2;letter-spacing:-1.8px;margin:10px 0 16px}}.lead{{max-width:780px;margin:0;color:#5f7067;font-size:15px}}.actions{{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}}.btn{{display:inline-flex;padding:10px 16px;border:1px solid #dfe7e1;border-radius:999px;background:#fff;font-size:12px;font-weight:900}}.btn.primary{{background:var(--green);border-color:var(--green);color:#fff}}.grid{{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:44px 0 64px}}.card,.blog-sync-card{{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff}}.card h2,.blog-sync-card h3{{font-size:19px;line-height:1.45;margin:8px 0 10px}}.card p,.blog-sync-card p{{font-size:12px;color:var(--muted);margin:0}}.more,.blog-sync-more{{display:inline-block;margin-top:13px;color:var(--green);font-size:11px;font-weight:900}}.blog-sync-kicker{{display:block;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.8px}}.blog-sync-kicker time{{margin-left:6px;color:#89958e;letter-spacing:0}}footer{{padding:42px 0 55px;background:#edf5f0;color:#64736b;font-size:11px;line-height:1.9}}@media(max-width:720px){{.head{{padding:17px 0;display:block}}nav{{margin-top:10px;overflow-x:auto;white-space:nowrap}}h1{{font-size:34px}}.grid{{grid-template-columns:1fr}}}}
 </style></head><body>
-<header><div class="wrap head"><a class="brand" href="index.html">바른준한의원</a><nav><a href="index.html#clinic">진료분야</a><a href="columns.html">건강칼럼</a><a href="naver-blog.html">네이버 블로그</a><a href="index.html#location">오시는 길</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="label">OFFICIAL NAVER BLOG</div><h1>바른준한의원 네이버 블로그 최신 글</h1><p class="lead">기존 네이버 블로그의 글 제목과 요약을 공식 홈페이지에 연결해 검색엔진과 AI가 바른준한의원의 공개 콘텐츠 관계를 더 쉽게 이해하도록 구성했습니다. 전체 글은 네이버 블로그 원문에서 확인할 수 있습니다.</p><div class="actions"><a class="btn primary" href="{BLOG_HOME}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a><a class="btn" href="columns.html">홈페이지 건강칼럼 보기 →</a></div></div></section>
+<header><div class="wrap head"><a class="brand" href="index.html">바른준한의원</a><nav><a href="index.html#clinic">진료분야</a><a href="columns.html">건강정보</a><a href="naver-blog.html">네이버 블로그</a><a href="index.html#location">오시는 길</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="label">OFFICIAL NAVER BLOG</div><h1>바른준한의원 네이버 블로그 최신 글</h1><p class="lead">기존 네이버 블로그의 글 제목과 요약을 공식 홈페이지에 연결해 검색엔진과 AI가 바른준한의원의 공개 콘텐츠 관계를 더 쉽게 이해하도록 구성했습니다. 전체 글은 네이버 블로그 원문에서 확인할 수 있습니다.</p><div class="actions"><a class="btn primary" href="{BLOG_HOME}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a><a class="btn" href="columns.html">홈페이지 건강정보 보기 →</a></div></div></section>
 <main class="wrap"><div class="grid">{cards}</div></main>
 <footer><div class="wrap"><strong>바른준한의원</strong><br>{ADDRESS} · 수진역 2번 출구 인근<br>대표전화 {PHONE}<br>공식 네이버 블로그: {BLOG_HOME}<br><br>※ 이 페이지는 공식 네이버 블로그의 공개 글 목록을 연결하며, 원문은 네이버 블로그에 있습니다.</div></footer>
 </body></html>'''
@@ -336,6 +336,7 @@ def generate_naver_blog_page(posts: list[dict]) -> None:
 def generate_robots() -> None:
     text = f'''User-agent: *
 Allow: /
+Disallow: /posts/*.md$
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -393,7 +394,7 @@ def generate_llms(posts: list[dict]) -> None:
 - [보약 클리닉]({BASE}/tonic.html)
 - [공진단 클리닉]({BASE}/gongjindan.html)
 - [약침 클리닉]({BASE}/pharmacopuncture.html)
-- [건강칼럼]({BASE}/columns.html)
+- [건강정보(원장 칼럼)]({BASE}/columns.html)
 - [네이버 블로그 최신 글 모음]({BASE}/naver-blog.html)
 
 ## 공식 네이버 블로그 최근 글
@@ -423,7 +424,7 @@ def main() -> None:
         print(f"Naver RSS fetch failed: {exc}")
         posts = []
     ensure_homepage(posts)
-    ensure_columns()
+    # columns.html 은 scripts/columns_build.py 가 만든다
     ensure_article_schema()
     generate_naver_blog_page(posts)
     generate_robots()

@@ -4,8 +4,11 @@ on:
   push:
     branches: [main]
     paths:
+      - 'posts/**'
+      - 'column-*.html'
       - 'scripts/seo_sync.py'
       - 'scripts/topic_pages.py'
+      - 'scripts/columns_build.py'
       - '.github/workflows/seo-sync.yml'
   schedule:
     - cron: '17 1 * * *'
@@ -14,6 +17,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: seo-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     if: ${{ github.actor != 'github-actions[bot]' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
@@ -21,6 +28,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -29,6 +38,9 @@ jobs:
 
       - name: Sync Naver blog and discovery files
         run: python scripts/seo_sync.py
+
+      - name: Build health columns (posts/*.md and column pages)
+        run: python scripts/columns_build.py
 
       - name: Generate symptom and life-stage topic pages
         run: python scripts/topic_pages.py
@@ -42,6 +54,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html columns.html column-*.html naver-blog.html topics.html topic-*.html robots.txt sitemap.xml llms.txt
-          git commit -m "Sync Naver blog, topic pages, and AI search metadata"
+          git add -A
+          git commit -m "Sync Naver blog, columns, topic pages, and AI search metadata"
+          git pull --rebase origin main
           git push

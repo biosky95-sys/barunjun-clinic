@@ -76,8 +76,27 @@
 - [오십견·어깨통증](https://barunjoon.com/topic-frozen-shoulder.html) — 팔을 들기 어렵고 밤에 아픈 어깨통증에서 오십견, 회전근개 문제 등 가능성을 살펴보고 한방 통증진료를 상담합니다.
 - [무릎통증·퇴행성관절염](https://barunjoon.com/topic-knee-arthritis.html) — 계단·보행 시 무릎통증, 붓기와 퇴행성관절염에서 통증 위치와 기능을 확인하고 운동·체중관리와 한방진료를 상담합니다.
 - [테니스엘보·골프엘보](https://barunjoon.com/topic-tennis-golf-elbow.html) — 팔꿈치 바깥쪽·안쪽 통증과 손목 사용 시 악화되는 불편에서 힘줄 과사용 여부를 살펴보고 한방 통증진료를 상담합니다.
+- [방아쇠수지·손가락 걸림](https://barunjoon.com/topic-trigger-finger.html) — 손가락이 딸깍 걸리거나 아침에 잘 펴지지 않는 방아쇠수지(협착성 건초염)에서 손 사용 습관과 동반 질환, 먼저 검사가 필요한 신호를 함께 살펴봅니다.
+- [손목터널증후군·손 저림](https://barunjoon.com/topic-carpal-tunnel.html) — 엄지·검지·중지가 저리고 밤에 손이 저려 깨는 손목터널증후군에서 목 디스크 등 다른 원인과 신경검사가 필요한 신호를 함께 살펴봅니다.
+- [손목 건초염(드퀘르뱅)·엄지 쪽 손목 통증](https://barunjoon.com/topic-de-quervain.html) — 아기를 안거나 스마트폰을 쓸 때 엄지 쪽 손목이 아픈 손목 건초염(드퀘르뱅 건초염)에서 손 사용 습관과 골절 등 먼저 확인할 신호를 살펴봅니다.
 - [족저근막염·발뒤꿈치통증](https://barunjoon.com/topic-plantar-fasciitis.html) — 아침 첫발 통증과 오래 걸을 때 심해지는 발뒤꿈치 불편에서 족저근막과 종아리 긴장, 신발·활동량을 함께 살펴봅니다.
 - [체중관리·식후혈당·식습관](https://barunjoon.com/topic-diet-metabolic.html) — 체중 증가, 식욕조절, 식후혈당과 생활습관을 함께 살펴보고 안전한 체중관리와 필요한 내과검사, 한방상담을 진행합니다.
 - [부종·붓기](https://barunjoon.com/topic-edema.html) — 아침 얼굴 붓기, 저녁 다리 부종 등 반복되는 붓기에서 염분, 약물, 정맥순환과 신장·심장 평가가 필요한 신호를 확인합니다.
 - [안면마비·구안와사](https://barunjoon.com/topic-facial-palsy.html) — 갑작스러운 얼굴 한쪽 마비에서 뇌졸중과 말초성 안면신경마비를 구분해야 할 신호를 먼저 확인하고 회복기 보조진료를 상담합니다.
 <!-- TOPIC_GUIDES_END -->
+
+<!-- COLUMNS_START -->
+## 홈페이지 건강정보 글 (작성: 조형준 대표원장)
+- [건강정보 전체 목록](https://barunjoon.com/columns.html)
+- [잠을 자도 피곤하다면? 만성피로 문진 전에 돌아볼 일상 변화](https://barunjoon.com/column-studio-1.html) — 피로·보약, 2026-12-14
+- [교통사고 직후 괜찮았는데 다음 날 더 아픈 이유](https://barunjoon.com/column-traffic-next-day-pain.html) — 교통사고, 2026-08-22
+- [코막힘과 후비루, 왜 밤에 더 불편할까요?](https://barunjoon.com/column-rhinitis-postnasal-night.html) — 호흡기·알레르기, 2026-08-22
+- [약침은 언제 고려할까요? 치료 전 확인할 점](https://barunjoon.com/column-pharmacopuncture-guide.html) — 진료·치료 안내, 2026-08-22
+- [내시경은 정상인데 왜 계속 더부룩할까요?](https://barunjoon.com/column-normal-endoscopy-dyspepsia.html) — 소화기, 2026-08-22
+- [목·어깨가 자꾸 뭉치는 이유](https://barunjoon.com/column-neck-shoulder-tightness.html) — 통증·근골격, 2026-08-22
+- [생리통·갱년기 불편, 언제 진료가 필요할까요?](https://barunjoon.com/column-menstrual-menopause.html) — 여성건강, 2026-08-22
+- [공진단, 누구에게나 같은 방식으로 먹는 약일까요?](https://barunjoon.com/column-gongjindan-guide.html) — 피로·보약, 2026-08-22
+- [쉬어도 피곤하다면 보약부터 먹어야 할까요?](https://barunjoon.com/column-fatigue-tonic.html) — 피로·보약, 2026-08-22
+- [아이 비염이 잠을 방해할 때 보호자가 볼 것](https://barunjoon.com/column-child-rhinitis-sleep.html) — 소아·성장, 2026-08-22
+- [허리가 자꾸 아픈데 MRI를 찍어야 할까요?](https://barunjoon.com/column-back-pain-mri.html) — 통증·근골격, 2026-08-22
+<!-- COLUMNS_END -->
