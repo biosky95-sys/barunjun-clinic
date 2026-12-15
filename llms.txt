@@ -30,7 +30,7 @@
 - [보약 클리닉](https://barunjoon.com/tonic.html)
 - [공진단 클리닉](https://barunjoon.com/gongjindan.html)
 - [약침 클리닉](https://barunjoon.com/pharmacopuncture.html)
-- [건강칼럼](https://barunjoon.com/columns.html)
+- [건강정보(원장 칼럼)](https://barunjoon.com/columns.html)
 - [네이버 블로그 최신 글 모음](https://barunjoon.com/naver-blog.html)
 
 ## 공식 네이버 블로그 최근 글
@@ -45,6 +45,22 @@
 
 ## 사용 시 주의
 이 사이트의 건강정보는 일반적인 정보 제공을 위한 것이며 개인의 진단이나 치료를 대신하지 않습니다. 의료적 판단이 필요한 경우 실제 진료와 적절한 검사를 우선합니다.
+
+<!-- COLUMNS_START -->
+## 홈페이지 건강정보 글 (작성: 조형준 대표원장)
+- [건강정보 전체 목록](https://barunjoon.com/columns.html)
+- [잠을 자도 피곤하다면? 만성피로 문진 전에 돌아볼 일상 변화](https://barunjoon.com/column-studio-1.html) — 피로·보약, 2026-12-14
+- [교통사고 직후 괜찮았는데 다음 날 더 아픈 이유](https://barunjoon.com/column-traffic-next-day-pain.html) — 교통사고, 2026-08-22
+- [코막힘과 후비루, 왜 밤에 더 불편할까요?](https://barunjoon.com/column-rhinitis-postnasal-night.html) — 호흡기·알레르기, 2026-08-22
+- [약침은 언제 고려할까요? 치료 전 확인할 점](https://barunjoon.com/column-pharmacopuncture-guide.html) — 진료·치료 안내, 2026-08-22
+- [내시경은 정상인데 왜 계속 더부룩할까요?](https://barunjoon.com/column-normal-endoscopy-dyspepsia.html) — 소화기, 2026-08-22
+- [목·어깨가 자꾸 뭉치는 이유](https://barunjoon.com/column-neck-shoulder-tightness.html) — 통증·근골격, 2026-08-22
+- [생리통·갱년기 불편, 언제 진료가 필요할까요?](https://barunjoon.com/column-menstrual-menopause.html) — 여성건강, 2026-08-22
+- [공진단, 누구에게나 같은 방식으로 먹는 약일까요?](https://barunjoon.com/column-gongjindan-guide.html) — 피로·보약, 2026-08-22
+- [쉬어도 피곤하다면 보약부터 먹어야 할까요?](https://barunjoon.com/column-fatigue-tonic.html) — 피로·보약, 2026-08-22
+- [아이 비염이 잠을 방해할 때 보호자가 볼 것](https://barunjoon.com/column-child-rhinitis-sleep.html) — 소아·성장, 2026-08-22
+- [허리가 자꾸 아픈데 MRI를 찍어야 할까요?](https://barunjoon.com/column-back-pain-mri.html) — 통증·근골격, 2026-08-22
+<!-- COLUMNS_END -->
 
 <!-- TOPIC_GUIDES_START -->
 ## 증상·목적별 상세 가이드
@@ -84,19 +100,3 @@
 - [부종·붓기](https://barunjoon.com/topic-edema.html) — 아침 얼굴 붓기, 저녁 다리 부종 등 반복되는 붓기에서 염분, 약물, 정맥순환과 신장·심장 평가가 필요한 신호를 확인합니다.
 - [안면마비·구안와사](https://barunjoon.com/topic-facial-palsy.html) — 갑작스러운 얼굴 한쪽 마비에서 뇌졸중과 말초성 안면신경마비를 구분해야 할 신호를 먼저 확인하고 회복기 보조진료를 상담합니다.
 <!-- TOPIC_GUIDES_END -->
-
-<!-- COLUMNS_START -->
-## 홈페이지 건강정보 글 (작성: 조형준 대표원장)
-- [건강정보 전체 목록](https://barunjoon.com/columns.html)
-- [잠을 자도 피곤하다면? 만성피로 문진 전에 돌아볼 일상 변화](https://barunjoon.com/column-studio-1.html) — 피로·보약, 2026-12-14
-- [교통사고 직후 괜찮았는데 다음 날 더 아픈 이유](https://barunjoon.com/column-traffic-next-day-pain.html) — 교통사고, 2026-08-22
-- [코막힘과 후비루, 왜 밤에 더 불편할까요?](https://barunjoon.com/column-rhinitis-postnasal-night.html) — 호흡기·알레르기, 2026-08-22
-- [약침은 언제 고려할까요? 치료 전 확인할 점](https://barunjoon.com/column-pharmacopuncture-guide.html) — 진료·치료 안내, 2026-08-22
-- [내시경은 정상인데 왜 계속 더부룩할까요?](https://barunjoon.com/column-normal-endoscopy-dyspepsia.html) — 소화기, 2026-08-22
-- [목·어깨가 자꾸 뭉치는 이유](https://barunjoon.com/column-neck-shoulder-tightness.html) — 통증·근골격, 2026-08-22
-- [생리통·갱년기 불편, 언제 진료가 필요할까요?](https://barunjoon.com/column-menstrual-menopause.html) — 여성건강, 2026-08-22
-- [공진단, 누구에게나 같은 방식으로 먹는 약일까요?](https://barunjoon.com/column-gongjindan-guide.html) — 피로·보약, 2026-08-22
-- [쉬어도 피곤하다면 보약부터 먹어야 할까요?](https://barunjoon.com/column-fatigue-tonic.html) — 피로·보약, 2026-08-22
-- [아이 비염이 잠을 방해할 때 보호자가 볼 것](https://barunjoon.com/column-child-rhinitis-sleep.html) — 소아·성장, 2026-08-22
-- [허리가 자꾸 아픈데 MRI를 찍어야 할까요?](https://barunjoon.com/column-back-pain-mri.html) — 통증·근골격, 2026-08-22
-<!-- COLUMNS_END -->
