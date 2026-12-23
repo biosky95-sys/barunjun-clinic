@@ -122,7 +122,15 @@ footer{padding:48px 0 130px;font-size:14px;line-height:1.9;color:var(--mute)}foo
 .shot.photo img{aspect-ratio:4/3;object-fit:cover}
 .cta2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.cta2 a{text-align:center;border-radius:14px;padding:15px 8px;font-weight:600;background:var(--green);color:#fff}.cta2 a+a{background:#fff;color:var(--green);box-shadow:inset 0 0 0 1px #b9c8bf}
 .cmp td,.cmp tbody th{white-space:normal}
-@media(max-width:860px){.hero h1{font-size:36px}.check{padding:24px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:30px 0 0;min-width:0}.chips legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0}.chips span{display:block;padding:9px 17px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;color:var(--ink)}
+.chips label:hover span{border-color:var(--green)}.chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff}.chips input:focus-visible+span{outline:3px solid #b9954f;outline-offset:2px}
+.cat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.cat a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s,box-shadow .15s}.cat a:hover{border-color:var(--green);box-shadow:var(--shadow)}
+.cat img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cat .in{padding:20px 22px;display:flex;flex-direction:column;flex:1}.cat b{font-size:19px;line-height:1.4;letter-spacing:-.5px;color:var(--ink)}.cat p{font-size:15px;line-height:1.65;margin:6px 0 16px}
+.cat .pr{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--mute)}.cat .pr strong{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:860px){.hero h1{font-size:36px}.check{padding:24px 20px}.cat{grid-template-columns:minmax(0,1fr);gap:12px}.cat img{aspect-ratio:2/1}.cat p{margin-bottom:12px}.chips span{padding:8px 14px}
 body{font-size:16px}.wide,.read{width:calc(100% - 40px)}
 .top .wide{height:62px}.top nav{display:none}
 .jump .wide{gap:24px}
