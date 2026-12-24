@@ -411,6 +411,8 @@ def generate_sitemap() -> None:
     html_files = sorted(ROOT.glob("*.html"), key=lambda p: (p.name != "index.html", p.name))
     urls = []
     for p in html_files:
+        if p.name == "remote-herbal.html":  # 새 주소로 넘기는 페이지
+            continue
         loc = f"{BASE}/" if p.name == "index.html" else f"{BASE}/{p.name}"
         urls.append(f"  <url><loc>{html.escape(loc)}</loc></url>")
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
