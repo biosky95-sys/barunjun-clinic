@@ -30,6 +30,7 @@
 - [보약 클리닉](https://barunjoon.com/tonic.html)
 - [공진단 클리닉](https://barunjoon.com/gongjindan.html)
 - [약침 클리닉](https://barunjoon.com/pharmacopuncture.html)
+- [비급여 진료비용](https://barunjoon.com/fees.html)
 - [건강정보(원장 칼럼)](https://barunjoon.com/columns.html)
 - [네이버 블로그 최신 글 모음](https://barunjoon.com/naver-blog.html)
 

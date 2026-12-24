@@ -394,6 +394,7 @@ def generate_llms(posts: list[dict]) -> None:
 - [보약 클리닉]({BASE}/tonic.html)
 - [공진단 클리닉]({BASE}/gongjindan.html)
 - [약침 클리닉]({BASE}/pharmacopuncture.html)
+- [비급여 진료비용]({BASE}/fees.html)
 - [건강정보(원장 칼럼)]({BASE}/columns.html)
 - [네이버 블로그 최신 글 모음]({BASE}/naver-blog.html)
 
