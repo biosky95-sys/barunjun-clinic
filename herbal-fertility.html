@@ -122,6 +122,9 @@ footer{padding:48px 0 130px;font-size:14px;line-height:1.9;color:var(--mute)}foo
 .shot.photo img{aspect-ratio:4/3;object-fit:cover}
 .cta2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.cta2 a{text-align:center;border-radius:14px;padding:15px 8px;font-weight:600;background:var(--green);color:#fff}.cta2 a+a{background:#fff;color:var(--green);box-shadow:inset 0 0 0 1px #b9c8bf}
 .cmp td,.cmp tbody th{white-space:normal}
+.rx{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:44px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px 36px;margin-top:16px;scroll-margin-top:90px}.rx h3{margin:0;font-size:24px;letter-spacing:-.7px}.rx .hj{margin:4px 0 0;font-family:"Noto Serif KR","Batang",serif;font-size:16px;letter-spacing:.12em;color:#8b6a34}.rx .w{margin:14px 0 0;font-size:16px;line-height:1.7;font-weight:600;color:var(--green)}
+.rx .rxb>p{margin:0;font-size:16px;line-height:1.8}.rx h4{margin:20px 0 4px;font-size:15px;color:var(--ink)}.rx dl{margin:0}.rx dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.65}.rx dt{font-weight:600;color:var(--ink)}.rx dd{margin:0;color:var(--mute)}.rx .rxb>.nt{margin-top:14px;font-size:15px;color:#8a3b2e}
+.also{margin:22px 0 0;font-size:16px}.also a,.idx a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b9c4ba}.also a:hover,.idx a:hover{text-decoration-color:var(--green)}.idx td{line-height:2}
 .chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:30px 0 0;min-width:0}.chips legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0}.chips span{display:block;padding:9px 17px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;color:var(--ink)}
 .chips label:hover span{border-color:var(--green)}.chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff}.chips input:focus-visible+span{outline:3px solid #b9954f;outline-offset:2px}
@@ -130,7 +133,7 @@ footer{padding:48px 0 130px;font-size:14px;line-height:1.9;color:var(--mute)}foo
 .cat img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .cat .in{padding:20px 22px;display:flex;flex-direction:column;flex:1}.cat b{font-size:19px;line-height:1.4;letter-spacing:-.5px;color:var(--ink)}.cat p{font-size:15px;line-height:1.65;margin:6px 0 16px}
 .cat .pr{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--mute)}.cat .pr strong{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:860px){.hero h1{font-size:36px}.check{padding:24px 20px}.cat{grid-template-columns:minmax(0,1fr);gap:12px}.cat img{aspect-ratio:2/1}.cat p{margin-bottom:12px}.chips span{padding:8px 14px}
+@media(max-width:860px){.hero h1{font-size:36px}.check{padding:24px 20px}.rx{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 20px}.rx dl div{grid-template-columns:minmax(0,1fr);gap:2px}.idx th{width:34%}.cat{grid-template-columns:minmax(0,1fr);gap:12px}.cat img{aspect-ratio:2/1}.cat p{margin-bottom:12px}.chips span{padding:8px 14px}
 body{font-size:16px}.wide,.read{width:calc(100% - 40px)}
 .top .wide{height:62px}.top nav{display:none}
 .jump .wide{gap:24px}
@@ -164,7 +167,7 @@ details p{padding-right:0}.bar{bottom:12px;padding-left:16px}.bar a{padding:12px
 <h3>진료 전에 준비해 주세요</h3><ul class="ticks" style="margin-top:14px"><li>임신 시도 기간과 생리주기</li><li>산부인과 검사 및 난임치료 계획</li><li>갑상선·빈혈·대사 관련 검사</li><li>수면·스트레스·체중 변화</li><li>복용 중인 영양제·약</li><li>배우자의 검사 여부</li></ul></div></section>
 <section class="s" id="caution"><div class="read"><h2>한약보다 병원 진료가 먼저인 경우</h2><ul class="warn"><li>35세 이상에서 6개월 이상 임신이 되지 않는 경우</li><li>35세 미만에서 1년 이상 임신이 되지 않는 경우</li><li>3개월 이상 무월경 또는 심한 생리불순</li><li>반복되는 유산</li><li>심한 골반통·비정상 출혈</li></ul>
 <p class="stop">해당하는 증상이 있으면 비대면진료를 기다리지 말고 의료기관을 찾아 주세요. 갑자기 심해지거나 위급하면 바로 119에 연락하세요.</p></div></section>
-<section class="s iv" id="who"><div class="read"><h2>비대면으로 받을 수 있는 분</h2><ul class="ticks"><li>최근 6개월 안에 같은 증상으로 바른준한의원에서 대면진료를 받으신 분</li><li>처음이거나 6개월이 지났다면 경기도에 거주하시는 분</li></ul><p class="aside">한약은 1제 단위로 처방하며, 비대면으로 처방하는 한약에는 건강보험이 적용되지 않습니다.</p><div class="more"><a href="remote-herbal.html">내가 받을 수 있는지 확인하기</a><a href="remote-herbal.html#how">진행 순서 보기</a></div></div></section>
+<section class="s iv" id="who"><div class="read"><h2>비대면으로 받을 수 있는 분</h2><ul class="ticks"><li>최근 6개월 안에 같은 증상으로 바른준한의원에서 대면진료를 받으신 분</li><li>처음이거나 6개월이 지났다면 경기도에 거주하시는 분</li></ul><p class="aside">한약은 1제 단위로 처방하며, 비대면으로 처방하는 탕약에는 건강보험이 적용되지 않습니다.</p><div class="more"><a href="remote-herbal.html">내가 받을 수 있는지 확인하기</a><a href="remote-herbal.html#how">진행 순서 보기</a></div></div></section>
 <section class="s" id="faq"><div class="read"><h2>난임한약에 대해 자주 묻는 질문</h2><div class="faq"><details open><summary>시험관 시술 중에도 먹을 수 있나요?</summary><p>시술 일정과 사용 중인 약을 확인해야 합니다. 난임 전문의의 치료 계획이 우선이며, 임의로 함께 드시지 마세요.</p></details>
 <details><summary>난임한약을 먹으면 임신이 되나요?</summary><p>임신을 약속할 수 있는 약은 아닙니다. 난임은 원인이 다양해 부부가 함께 검사를 받는 것이 먼저입니다.</p></details>
 <details><summary>정부나 지자체 지원을 받을 수 있나요?</summary><p>한의 난임 지원은 지역과 시기에 따라 다릅니다. 거주지 보건소에 문의해 주세요.</p></details>
