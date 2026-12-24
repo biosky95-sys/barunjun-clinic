@@ -148,7 +148,15 @@ details p{padding-right:0}.bar{bottom:12px;padding-left:16px}.bar a{padding:12px
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalClinic", "@id": "https://barunjoon.com/#clinic", "name": "바른준한의원", "url": "https://barunjoon.com/", "telephone": "031-722-2161"}, {"@type": "Service", "name": "어린이 성장보약", "url": "https://barunjoon.com/herbal-child-growth.html", "provider": {"@id": "https://barunjoon.com/#clinic"}, "offers": {"@type": "AggregateOffer", "name": "어린이 성장보약 나이에 따라 다름", "lowPrice": "130000", "highPrice": "430000", "priceCurrency": "KRW", "url": "https://barunjoon.com/herbal-child-growth.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://barunjoon.com/"}, {"@type": "ListItem", "position": 2, "name": "어린이 성장보약", "item": "https://barunjoon.com/herbal-child-growth.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "성장보약을 먹으면 키가 크나요?", "acceptedAnswer": {"@type": "Answer", "text": "한약으로 키가 얼마나 큰다고 약속할 수 없습니다. 키는 유전, 영양, 수면, 사춘기 시기의 영향을 받습니다. 한약은 식욕과 소화, 체력 상태를 보고 처방합니다."}}, {"@type": "Question", "name": "몇 살부터 먹을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "나이만으로 정하지 않고 몸무게와 소화 상태, 앓고 있는 질환을 확인해 용량을 정합니다. 어린아이는 내원 진료를 권할 수 있습니다."}}, {"@type": "Question", "name": "녹용이 꼭 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 아이의 상태에 맞을 때만 씁니다. 추가 비용이 있으면 조제 전에 알려 드립니다."}}, {"@type": "Question", "name": "가격은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월 기준으로 나이에 따라 130,000원~430,000원이며 진찰료와 택배비가 포함됩니다. 정확한 비용은 처방하기 전에 알려 드립니다."}}]}]}</script>
-</head>
+<style>
+a.bj-chat,.mobile-bar a.bj-chat{background:#fee500!important;color:#291d16!important;border-color:#fee500!important;text-decoration:none;font-weight:800;white-space:nowrap}
+a.bj-chat:hover{background:#ffed57!important}a.bj-chat:focus-visible{outline:3px solid #166552;outline-offset:3px}
+a.bj-float{position:fixed;z-index:120;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:13px 19px;border-radius:30px;box-shadow:0 4px 18px #193f3530;font-size:15px;line-height:22px;display:flex;align-items:center;gap:9px}
+a.bj-float:before{content:"";background:#321e16;width:20px;height:18px;clip-path:polygon(0 34%,8% 16%,24% 5%,50% 0,76% 5%,92% 16%,100% 34%,100% 50%,92% 66%,72% 78%,50% 81%,20% 100%,25% 76%,7% 63%,0 49%)}
+.mobile-bar{grid-template-columns:1fr 1fr 1.45fr .8fr!important}
+body:has(.bar) a.bj-float{bottom:105px}@media(max-width:780px){a.bj-float{right:12px;padding:11px 15px;font-size:14px}body:has(.bar) a.bj-float{bottom:105px}body:has(.mobile-bar) a.bj-float{display:none}body:has(.mobile-bar) .mobile-bar{display:grid!important;position:fixed;left:0;right:0;bottom:0;z-index:110}footer{padding-bottom:100px!important}.hero-buttons{display:grid!important;grid-template-columns:1fr 1fr}}
+@media print{a.bj-float{display:none}}
+</style></head>
 <body>
 <header class="top"><div class="wide">
 <a class="brand" href="index.html"><span>準</span>바른준한의원</a>
@@ -186,4 +194,4 @@ const links=[...document.querySelectorAll('.jump a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>links.find(a=>a.hash==='#'+e.target.id).classList.toggle('on',e.isIntersecting)),{rootMargin:'-30% 0px -60%'});
 links.forEach(a=>io.observe(document.querySelector(a.hash)));
 </script>
-</body></html>
+<a class="bj-chat bj-float" href="https://pf.kakao.com/_nYxinj/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></body></html>

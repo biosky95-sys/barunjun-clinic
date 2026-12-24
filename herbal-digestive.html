@@ -148,7 +148,15 @@ details p{padding-right:0}.bar{bottom:12px;padding-left:16px}.bar a{padding:12px
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalClinic", "@id": "https://barunjoon.com/#clinic", "name": "바른준한의원", "url": "https://barunjoon.com/", "telephone": "031-722-2161"}, {"@type": "Service", "name": "소화기 한약", "url": "https://barunjoon.com/herbal-digestive.html", "provider": {"@id": "https://barunjoon.com/#clinic"}, "offers": {"@type": "Offer", "name": "소화기 한약 1제(통상 20첩)", "price": "200000", "priceCurrency": "KRW", "url": "https://barunjoon.com/herbal-digestive.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://barunjoon.com/"}, {"@type": "ListItem", "position": 2, "name": "소화기 한약", "item": "https://barunjoon.com/herbal-digestive.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "위장약을 먹고 있는데 한약을 함께 먹어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "약의 종류를 확인한 뒤 결정합니다. 드시던 약을 임의로 끊지 마시고 약 이름을 알려 주세요."}}, {"@type": "Question", "name": "내시경을 꼭 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "모든 분께 필요한 것은 아닙니다. 삼키기 어렵거나 검은 변, 체중 감소가 있으면 한약보다 검사가 먼저입니다."}}, {"@type": "Question", "name": "가격은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월 기준으로 1제, 통상 20첩에 200,000원이며 진찰료와 택배비가 포함됩니다."}}]}]}</script>
-</head>
+<style>
+a.bj-chat,.mobile-bar a.bj-chat{background:#fee500!important;color:#291d16!important;border-color:#fee500!important;text-decoration:none;font-weight:800;white-space:nowrap}
+a.bj-chat:hover{background:#ffed57!important}a.bj-chat:focus-visible{outline:3px solid #166552;outline-offset:3px}
+a.bj-float{position:fixed;z-index:120;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:13px 19px;border-radius:30px;box-shadow:0 4px 18px #193f3530;font-size:15px;line-height:22px;display:flex;align-items:center;gap:9px}
+a.bj-float:before{content:"";background:#321e16;width:20px;height:18px;clip-path:polygon(0 34%,8% 16%,24% 5%,50% 0,76% 5%,92% 16%,100% 34%,100% 50%,92% 66%,72% 78%,50% 81%,20% 100%,25% 76%,7% 63%,0 49%)}
+.mobile-bar{grid-template-columns:1fr 1fr 1.45fr .8fr!important}
+body:has(.bar) a.bj-float{bottom:105px}@media(max-width:780px){a.bj-float{right:12px;padding:11px 15px;font-size:14px}body:has(.bar) a.bj-float{bottom:105px}body:has(.mobile-bar) a.bj-float{display:none}body:has(.mobile-bar) .mobile-bar{display:grid!important;position:fixed;left:0;right:0;bottom:0;z-index:110}footer{padding-bottom:100px!important}.hero-buttons{display:grid!important;grid-template-columns:1fr 1fr}}
+@media print{a.bj-float{display:none}}
+</style></head>
 <body>
 <header class="top"><div class="wide">
 <a class="brand" href="index.html"><span>準</span>바른준한의원</a>
@@ -185,4 +193,4 @@ const links=[...document.querySelectorAll('.jump a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>links.find(a=>a.hash==='#'+e.target.id).classList.toggle('on',e.isIntersecting)),{rootMargin:'-30% 0px -60%'});
 links.forEach(a=>io.observe(document.querySelector(a.hash)));
 </script>
-</body></html>
+<a class="bj-chat bj-float" href="https://pf.kakao.com/_nYxinj/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></body></html>

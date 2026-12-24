@@ -148,7 +148,15 @@ details p{padding-right:0}.bar{bottom:12px;padding-left:16px}.bar a{padding:12px
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalClinic", "@id": "https://barunjoon.com/#clinic", "name": "바른준한의원", "url": "https://barunjoon.com/", "telephone": "031-722-2161"}, {"@type": "Service", "name": "산후보약", "url": "https://barunjoon.com/herbal-postpartum.html", "provider": {"@id": "https://barunjoon.com/#clinic"}, "offers": {"@type": "AggregateOffer", "name": "산후보약 1개월분(60포)", "lowPrice": "450000", "highPrice": "550000", "priceCurrency": "KRW", "url": "https://barunjoon.com/herbal-postpartum.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://barunjoon.com/"}, {"@type": "ListItem", "position": 2, "name": "산후보약", "item": "https://barunjoon.com/herbal-postpartum.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "출산하고 언제부터 먹나요?", "acceptedAnswer": {"@type": "Answer", "text": "출혈과 회복 상태에 따라 다릅니다. 날짜만으로 정하지 않고 진료 뒤에 시작 시점을 안내합니다."}}, {"@type": "Question", "name": "모유 수유 중에도 먹을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "수유 여부를 알려 주시면 그에 맞춰 처방할지 결정합니다. 아기에게 평소와 다른 변화가 생기면 복용을 멈추고 연락해 주세요."}}, {"@type": "Question", "name": "제왕절개를 했는데 괜찮나요?", "acceptedAnswer": {"@type": "Answer", "text": "상처 상태와 드시는 약을 확인한 뒤 결정합니다. 열이 나거나 상처가 붓고 아프면 수술받은 병원에 먼저 가셔야 합니다."}}, {"@type": "Question", "name": "가격은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월 기준으로 1개월분 60포에 450,000원~550,000원입니다. 넣는 녹용의 부위와 양에 따라 다르며 진찰료와 택배비가 포함됩니다."}}]}]}</script>
-</head>
+<style>
+a.bj-chat,.mobile-bar a.bj-chat{background:#fee500!important;color:#291d16!important;border-color:#fee500!important;text-decoration:none;font-weight:800;white-space:nowrap}
+a.bj-chat:hover{background:#ffed57!important}a.bj-chat:focus-visible{outline:3px solid #166552;outline-offset:3px}
+a.bj-float{position:fixed;z-index:120;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:13px 19px;border-radius:30px;box-shadow:0 4px 18px #193f3530;font-size:15px;line-height:22px;display:flex;align-items:center;gap:9px}
+a.bj-float:before{content:"";background:#321e16;width:20px;height:18px;clip-path:polygon(0 34%,8% 16%,24% 5%,50% 0,76% 5%,92% 16%,100% 34%,100% 50%,92% 66%,72% 78%,50% 81%,20% 100%,25% 76%,7% 63%,0 49%)}
+.mobile-bar{grid-template-columns:1fr 1fr 1.45fr .8fr!important}
+body:has(.bar) a.bj-float{bottom:105px}@media(max-width:780px){a.bj-float{right:12px;padding:11px 15px;font-size:14px}body:has(.bar) a.bj-float{bottom:105px}body:has(.mobile-bar) a.bj-float{display:none}body:has(.mobile-bar) .mobile-bar{display:grid!important;position:fixed;left:0;right:0;bottom:0;z-index:110}footer{padding-bottom:100px!important}.hero-buttons{display:grid!important;grid-template-columns:1fr 1fr}}
+@media print{a.bj-float{display:none}}
+</style></head>
 <body>
 <header class="top"><div class="wide">
 <a class="brand" href="index.html"><span>準</span>바른준한의원</a>
@@ -186,4 +194,4 @@ const links=[...document.querySelectorAll('.jump a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>links.find(a=>a.hash==='#'+e.target.id).classList.toggle('on',e.isIntersecting)),{rootMargin:'-30% 0px -60%'});
 links.forEach(a=>io.observe(document.querySelector(a.hash)));
 </script>
-</body></html>
+<a class="bj-chat bj-float" href="https://pf.kakao.com/_nYxinj/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></body></html>
