@@ -771,12 +771,46 @@ def patch_sitemap() -> None:
     (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
 
 
+# Apply the existing public Kakao inquiry button after the SEO generators have
+# regenerated columns, the blog index and topic pages. Existing links stay intact.
+KAKAO_CHAT = "https://pf.kakao.com/_nYxinj/chat"
+KAKAO_STYLE = '''<style>
+a.bj-chat,.mobile-bar a.bj-chat{background:#fee500!important;color:#291d16!important;border-color:#fee500!important;text-decoration:none;font-weight:800;white-space:nowrap}
+a.bj-chat:hover{background:#ffed57!important}a.bj-chat:focus-visible{outline:3px solid #166552;outline-offset:3px}
+a.bj-float{position:fixed;z-index:120;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:13px 19px;border-radius:30px;box-shadow:0 4px 18px #193f3530;font-size:15px;line-height:22px;display:flex;align-items:center;gap:9px}
+a.bj-float:before{content:"";background:#321e16;width:20px;height:18px;clip-path:polygon(0 34%,8% 16%,24% 5%,50% 0,76% 5%,92% 16%,100% 34%,100% 50%,92% 66%,72% 78%,50% 81%,20% 100%,25% 76%,7% 63%,0 49%)}
+@media print{a.bj-float{display:none}}
+body:has(.bar) a.bj-float,body:has(.mobile-bar) a.bj-float{bottom:105px}
+@media(max-width:780px){a.bj-float{right:12px;padding:11px 15px;font-size:14px}footer{padding-bottom:100px!important}}
+</style>'''
+KAKAO_BUTTON = f'<a class="bj-chat bj-float" href="{KAKAO_CHAT}" target="_blank" rel="noopener noreferrer">카카오톡 문의</a>'
+
+
+def ensure_kakao_contact() -> None:
+    paths = set(ROOT.glob("column-*.html")) | set(ROOT.glob("topic-*.html"))
+    paths.update(ROOT / name for name in ("columns.html", "topics.html", "naver-blog.html"))
+    for path in sorted(paths):
+        if not path.is_file():
+            continue
+        doc = path.read_text(encoding="utf-8")
+        if f'href="{KAKAO_CHAT}"' in doc or f"href='{KAKAO_CHAT}'" in doc:
+            continue
+        # Do not modify unexpected non-page files or malformed documents.
+        if not re.search(r'</head>', doc, re.I) or not re.search(r'</body>', doc, re.I):
+            raise ValueError(f"Cannot add Kakao inquiry to {path.name}: missing head/body")
+        if 'a.bj-float{' not in doc:
+            doc = re.sub(r'</head>', lambda m: KAKAO_STYLE + m.group(0), doc, count=1, flags=re.I)
+        doc = re.sub(r'</body>', lambda m: KAKAO_BUTTON + m.group(0), doc, count=1, flags=re.I)
+        path.write_text(doc, encoding="utf-8")
+
+
 def main() -> None:
     generate_topics()
     (ROOT / "topics.html").write_text(hub_page(), encoding="utf-8")
     patch_homepage()
     patch_llms()
     patch_sitemap()
+    ensure_kakao_contact()
     print(f"Generated {len(TOPICS)} topic pages plus hub, homepage links, llms.txt and sitemap.xml")
 
 
