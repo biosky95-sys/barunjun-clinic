@@ -50,6 +50,7 @@
 <!-- COLUMNS_START -->
 ## 홈페이지 건강정보 글 (작성: 조형준 대표원장)
 - [건강정보 전체 목록](https://barunjoon.com/columns.html)
+- [밥상마다 "한 숟가락만 더!" 하는 집에, 성남 수진역에서 전하는 소아 식욕부진과 성장보약 이야기](https://barunjoon.com/column-picky-eater-child-growth-tonic.html) — 소아·성장, 2026-12-27
 - [몸은 피곤한데 생각이 꺼지지 않는 밤, 성남 수진역에서 불면증과 복령보심탕을 이야기합니다](https://barunjoon.com/column-overthinking-insomnia-bokryeong-bosim-tang.html) — 수면·심신, 2026-12-26
 - [부모님이 부쩍 기운 없어 하신다면? 성남 수진역에서 이야기하는 만성피로와 보약](https://barunjoon.com/column-parents-fatigue-tonic.html) — 피로·보약, 2026-12-25
 - [자다가 종아리에 쥐가 자주 난다면? 성남 수진역에서 전하는 작약감초탕 이야기](https://barunjoon.com/column-leg-cramp-jakyak-gamcho-tang.html) — 통증·근골격, 2026-12-24
