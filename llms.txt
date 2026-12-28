@@ -50,6 +50,7 @@
 <!-- COLUMNS_START -->
 ## 홈페이지 건강정보 글 (작성: 조형준 대표원장)
 - [건강정보 전체 목록](https://barunjoon.com/columns.html)
+- [약 봉투가 떨어질 날이 없는 어린이집 첫해, 성남 수진역 한의원에서 소아 감기와 한약을 이야기합니다](https://barunjoon.com/column-kids-frequent-colds-herbal-medicine.html) — 소아·성장, 2026-12-29
 - [아침마다 재채기 열 번, 감기일까요 알레르기 비염일까요? 성남 수진역 한의원에서 들려드리는 소청룡탕 이야기](https://barunjoon.com/column-morning-sneezing-rhinitis-socheongryong-tang.html) — 호흡기·알레르기, 2026-12-28
 - [밥상마다 "한 숟가락만 더!" 하는 집에, 성남 수진역 한의원에서 전하는 소아 식욕부진과 성장보약 이야기](https://barunjoon.com/column-picky-eater-child-growth-tonic.html) — 소아·성장, 2026-12-27
 - [몸은 피곤한데 생각이 꺼지지 않는 밤, 성남 수진역 한의원에서 불면증과 복령보심탕을 이야기합니다](https://barunjoon.com/column-overthinking-insomnia-bokryeong-bosim-tang.html) — 수면·심신, 2026-12-26
