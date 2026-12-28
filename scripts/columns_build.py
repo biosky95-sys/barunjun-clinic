@@ -270,6 +270,9 @@ def parse_post(path: Path) -> dict | None:
     if not title:
         print(f"[posts] 제목이 없어 건너뜀: {path.name}")
         return None
+    # 홈페이지 칼럼 제목에 지역과 업종을 함께 표시한다.
+    if "성남 수진역 한의원" not in title:
+        title = re.sub(r"성남 수진역(?=에서|의 |[ ·,:|]|$)(?!\s*(?:바른준)?한의원|\s*\d+번)", "성남 수진역 한의원", title, count=1)
     slug = meta.get("주소", "").strip() or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
     slug = re.sub(r"[^a-z0-9-]+", "-", slug.lower()).strip("-")
     if not slug:
