@@ -36,6 +36,7 @@ GENERATOR = "barunjoon-posts"
 
 # 분류 이름, 관련 진료 페이지, 자동 분류 키워드(제목 기준, 위에서부터 먼저 맞는 것)
 CATEGORIES = [
+    ("ADHD", "columns.html", "건강정보", ["ADHD"]),
     ("교통사고", "traffic.html", "자동차사고 후유증", ["교통사고", "자동차사고", "자동차보험", "추돌"]),
     ("소아·성장", "children.html", "소아 클리닉", ["아이", "소아", "어린이", "성장", "틱", "수험생"]),
     ("여성건강", "women.html", "여성 클리닉", ["생리", "갱년기", "산후", "임신", "난임", "여성"]),
@@ -674,6 +675,8 @@ def patch_llms(cols: list[dict]) -> None:
 
 
 def main() -> None:
+    from adhd_series import publish_due
+    publish_due(POSTS)
     build_posts()
     cols = [column_info(p) for p in sorted(ROOT.glob("column-*.html"))]
     cols.sort(key=lambda c: (c["pub"], c["file"]), reverse=True)
