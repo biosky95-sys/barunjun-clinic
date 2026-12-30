@@ -419,6 +419,43 @@ def generate_sitemap() -> None:
     (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
 
 
+def sync_clinic_videos() -> None:
+    channel = "UC8-NFBs8n2AlY03tiIO0Fgw"
+    path = ROOT / "index.html"
+    page = path.read_text(encoding="utf-8")
+    start, end = "<!-- BJ_VIDEO_START -->", "<!-- BJ_VIDEO_END -->"
+    if page.count(start) != 1 or page.count(end) != 1:
+        return
+    url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel
+    with urllib.request.urlopen(url, timeout=15) as response:
+        feed = ET.fromstring(response.read(2000000))
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+    cards = {}
+    for entry in feed.findall("a:entry", ns):
+        if entry.findtext("yt:channelId", "", ns) != channel:
+            continue
+        vid = entry.findtext("yt:videoId", "", ns)
+        title = entry.findtext("a:title", "", ns).strip()
+        link = entry.find("a:link", ns)
+        if not title or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+            continue
+        if "#shorts" in title.lower() or "#쇼츠" in title or (link is not None and "/shorts/" in link.get("href", "")):
+            continue
+        label = html.escape(title)
+        cards[vid] = (f'<div><iframe loading="lazy" title="{label}" src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" '
+                      'referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+                      f'<a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">{label} ↗</a></div>')
+        if len(cards) == 3:
+            break
+    before, rest = page.split(start)
+    old, after = rest.split(end)
+    for markup, vid in re.findall(r'(<div><iframe [^>]*?/embed/([\w-]{11})\?[^>]*></iframe><a [^>]*>.*?</a></div>)', old):
+        if len(cards) < 3:
+            cards.setdefault(vid, markup)
+    if len(cards) == 3:
+        path.write_text(before + start + "".join(cards.values()) + end + after, encoding="utf-8")
+
+
 def main() -> None:
     try:
         posts = fetch_blog_posts(20)
@@ -427,6 +464,10 @@ def main() -> None:
         print(f"Naver RSS fetch failed: {exc}")
         posts = []
     ensure_homepage(posts)
+    try:
+        sync_clinic_videos()
+    except Exception as exc:
+        print(f"YouTube feed unavailable, keeping existing videos: {exc}")
     # columns.html 은 scripts/columns_build.py 가 만든다
     ensure_article_schema()
     generate_naver_blog_page(posts)

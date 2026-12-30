@@ -36,6 +36,7 @@ GENERATOR = "barunjoon-posts"
 
 # 분류 이름, 관련 진료 페이지, 자동 분류 키워드(제목 기준, 위에서부터 먼저 맞는 것)
 CATEGORIES = [
+    ("ADHD", "columns.html", "건강정보", ["ADHD"]),
     ("교통사고", "traffic.html", "자동차사고 후유증", ["교통사고", "자동차사고", "자동차보험", "추돌"]),
     ("소아·성장", "children.html", "소아 클리닉", ["아이", "소아", "어린이", "성장", "틱", "수험생"]),
     ("여성건강", "women.html", "여성 클리닉", ["생리", "갱년기", "산후", "임신", "난임", "여성"]),
@@ -323,6 +324,9 @@ def footer_html() -> str:
             '※ 이 글은 일반적인 건강정보 제공을 위한 내용이며 개인의 진단이나 치료를 대신하지 않습니다.\n</div></footer>')
 
 
+ADHD_LINKS = '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"><a style="background:#164f41;color:white;padding:12px 16px;border-radius:12px" href="adhd.html">ADHD 보호자 간이 관찰표 →</a><a style="background:#f5e5bf;color:#193d33;padding:12px 16px;border-radius:12px" href="herbal-consult.html">비대면진료 상담 · 지역과 비용 →</a></div>'
+
+
 def render_post(p: dict) -> str:
     url = f"{BASE}/column-{p['slug']}.html"
     image = (BASE + "/" + p["image"]) if p["image"] and not p["image"].startswith(("http", "/")) else (p["image"] or DEFAULT_IMAGE)
@@ -351,7 +355,7 @@ def render_post(p: dict) -> str:
 <style>{POST_CSS}</style>
 </head><body>
 <header><div class="wrap head"><a class="brand" href="index.html">{CLINIC}</a>{NAV}</div></header>
-<section class="hero"><div class="wrap"><div class="crumb"><a href="index.html">홈</a> › <a href="columns.html">건강정보</a> › {esc(p['cat'])}</div><div class="label">BARUNJOON HEALTH COLUMN</div><h1>{esc(p['title'])}</h1><p class="lead">{esc(p['desc'])}</p></div></section>
+<section class="hero"><div class="wrap"><div class="crumb"><a href="index.html">홈</a> › <a href="columns.html">건강정보</a> › {esc(p['cat'])}</div><div class="label">BARUNJOON HEALTH COLUMN</div><h1>{esc(p['title'])}</h1><p class="lead">{esc(p['desc'])}</p>{ADHD_LINKS if p['cat'] == 'ADHD' else ''}</div></section>
 <main><section class="article"><div class="wrap">{toc}
 {p['body']}
 </div></section>
@@ -591,7 +595,7 @@ footer{{padding:42px 0 55px;background:#edf5f0;color:#64736b;font-size:11px;line
 </div></header>
 
 <section class="hero"><div class="wrap"><div class="label">HEALTH INFORMATION</div><h1>{CLINIC} 건강정보</h1><p class="lead">진료실에서 자주 받는 질문을 중심으로 증상을 이해하는 데 도움이 되는 내용을 정리했습니다. {CLINIC}은 성남시 중원구 수진역 2번 출구 인근에 있습니다.</p><p class="meta">글 <b>{len(cols)}</b>개 · 작성 {DOCTOR} {DOCTOR_TITLE}(한의사)</p></div></section>
-<div class="wrap"><div class="tabs" role="tablist">{tabs}</div></div>
+<div class="wrap"><div class="tabs" role="tablist">{tabs}</div><div id="adhd-tools" hidden>{ADHD_LINKS}</div></div>
 <div class="wrap"><div class="cards">{"".join(card(c) for c in cols)}</div></div>
 <div class="wrap"><div class="guide"><h2>증상별로 찾아보기</h2><p>허리·목·손목 통증, 비염, 소화불량, 불면, 산후회복처럼 증상과 목적별로 정리한 진료정보도 함께 확인해 보세요.</p><a class="btn primary" href="topics.html">증상·목적별 진료정보 →</a></div></div>
 <section class="cta"><div class="wrap"><div class="cta-box"><div class="label">OFFICIAL NAVER BLOG</div><h2>네이버 블로그 글도 함께 보세요</h2><p>{CLINIC} 공식 네이버 블로그의 최신 글을 홈페이지에서 한 번에 확인할 수 있습니다.</p><div class="buttons"><a class="btn primary" href="naver-blog.html">최신 블로그 글 보기 →</a><a class="btn" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a></div></div></div></section>
@@ -600,6 +604,7 @@ footer{{padding:42px 0 55px;background:#edf5f0;color:#64736b;font-size:11px;line
 (function(){{
   var tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.cards .card');
   function show(cat){{
+    document.getElementById('adhd-tools').hidden=cat!=='ADHD';
     tabs.forEach(function(t){{t.classList.toggle('on',t.getAttribute('data-cat')===cat)}});
     cards.forEach(function(c){{c.classList.toggle('hide',!!cat&&c.getAttribute('data-cat')!==cat)}});
   }}
@@ -674,6 +679,8 @@ def patch_llms(cols: list[dict]) -> None:
 
 
 def main() -> None:
+    from adhd_series import publish_due
+    publish_due(POSTS)
     build_posts()
     cols = [column_info(p) for p in sorted(ROOT.glob("column-*.html"))]
     cols.sort(key=lambda c: (c["pub"], c["file"]), reverse=True)

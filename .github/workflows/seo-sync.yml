@@ -12,6 +12,7 @@ on:
       - '.github/workflows/seo-sync.yml'
   schedule:
     - cron: '17 1 * * *'
+    - cron: '8,38 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -36,13 +37,20 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Sync Naver blog and discovery files
-        run: python scripts/seo_sync.py
+      - name: Refresh videos or run full daily sync
+        run: |
+          if [ "${{ github.event.schedule }}" = "8,38 * * * *" ]; then
+            python -c 'from scripts.seo_sync import sync_clinic_videos; sync_clinic_videos()'
+          else
+            python scripts/seo_sync.py
+          fi
 
       - name: Build health columns (posts/*.md and column pages)
+        if: github.event.schedule != '8,38 * * * *'
         run: python scripts/columns_build.py
 
       - name: Generate symptom and life-stage topic pages
+        if: github.event.schedule != '8,38 * * * *'
         run: python scripts/topic_pages.py
 
       - name: Commit generated updates
