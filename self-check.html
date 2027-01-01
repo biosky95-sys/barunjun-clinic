@@ -67,11 +67,11 @@ main{padding:8px 0 50px}.result{background:#fff4f7;border-color:#efcbd6}.score{c
 <section class="tool" id="depression" hidden><h2>우울감 자가점검</h2><p class="desc">최근 2주 동안 아래 증상이 얼마나 자주 있었는지 골라 주세요.</p><p class="source">출처: Patient Health Questionnaire-9(PHQ-9) 방식</p><form data-tool="depression" novalidate><div class="qs"></div><button class="btn" type="submit">결과 보기</button><div class="msg" role="alert"></div><div class="crisis" role="alert"><strong>지금 많이 힘드시다면 혼자 견디지 마세요.</strong><p>자살예방 상담전화 <span class="tel">109</span> (365일 24시간)에서 상담받을 수 있습니다. 긴급한 위험이 있다면 <span class="tel">119</span>에 연락해 주세요.</p></div><div class="result" aria-live="polite"></div></form></section>
 <section class="tool" id="stress" hidden><h2>스트레스 지수</h2><p class="desc">최근 한 달 동안 아래와 같이 느낀 적이 얼마나 자주 있었는지 골라 주세요.</p><p class="source">출처: Perceived Stress Scale(PSS-10) 방식</p><form data-tool="stress" novalidate><div class="qs"></div><button class="btn" type="submit">결과 보기</button><div class="msg" role="alert"></div><div class="result" aria-live="polite"></div></form></section>
 <section class="tool" id="hwabyeong" hidden><h2>화병·울화 체크</h2><p class="desc">평소 아래 증상이 어느 정도인지 골라 주세요. 각 문항은 0점(없음)부터 3점(심함)까지입니다.</p><p class="source">화병·울화 관련 불편을 살피는 자체 체크리스트입니다. 우울감은 <a href="#depression">우울감 자가점검</a>에서 살펴볼 수 있습니다.</p><form data-tool="hwabyeong" novalidate><div class="qs"></div><button class="btn" type="submit">결과 보기</button><div class="msg" role="alert"></div><div class="result" aria-live="polite"></div></form></section>
-<section class="tool" id="growth" hidden><h2>아이 키 백분위 계산기</h2><p class="desc">성별, 만 나이, 키를 입력하면 동일 성별·월령 아이 가운데 현재 키가 어느 정도인지 간편하게 추정합니다. 만 2세 0개월부터 만 18세 0개월까지 이용할 수 있습니다.</p><p class="source">간편 추정용: 연령별 중앙값과 표준편차를 월령에 맞춰 보간하고 정규분포로 계산합니다. 공식 월령별 LMS 계산과 차이가 날 수 있습니다. <a href="https://knhanes.kdca.go.kr/knhanes/grtcht/main.do" target="_blank" rel="noopener noreferrer">질병관리청 공식 성장도표·측정 계산기 ↗</a></p>
+<section class="tool" id="growth" hidden><h2>아이 키 백분위 계산기</h2><p class="desc">성별, 생년월일, 키를 입력하면 오늘 기준 만 나이를 자동 계산해 동일 성별·월령 아이 가운데 현재 키가 어느 정도인지 간편하게 추정합니다. 만 2세 0개월부터 만 18세 0개월까지 이용할 수 있습니다.</p><p class="source">간편 추정용: 연령별 중앙값과 표준편차를 월령에 맞춰 보간하고 정규분포로 계산합니다. 공식 월령별 LMS 계산과 차이가 날 수 있습니다. <a href="https://knhanes.kdca.go.kr/knhanes/grtcht/main.do" target="_blank" rel="noopener noreferrer">질병관리청 공식 성장도표·측정 계산기 ↗</a></p>
 <form id="growth-form" novalidate><div class="grid">
 <div class="field"><label>성별</label><div class="sex opts"><label><input type="radio" name="sex" value="boy"><span>남자</span></label><label><input type="radio" name="sex" value="girl"><span>여자</span></label></div></div>
 <div class="field"><label for="height">키(cm)</label><input id="height" type="number" inputmode="decimal" min="50" max="220" step="0.1" placeholder="예: 138.5"></div>
-<div class="field"><label>만 나이</label><div class="age"><input id="age-y" type="number" inputmode="numeric" min="2" max="18" step="1" placeholder="년" aria-label="만 나이 년"><span>년</span><input id="age-m" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="개월" aria-label="만 나이 개월"><span>개월</span></div></div>
+<div class="field"><label for="birth-date">아이 생년월일</label><input id="birth-date" type="date" aria-describedby="age-display" style="width:100%;font-size:17px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)"><p id="age-display" style="margin:8px 0 0;color:#68766f;font-size:14px">생년월일을 선택하면 오늘 기준 만 나이를 자동으로 계산합니다. (만 2세~18세)</p></div>
 </div><button class="btn" type="submit">백분위 계산하기</button><div class="msg" role="alert"></div><div class="result" aria-live="polite"></div></form></section>
 </div></main>
 <footer><div class="wrap">바른준한의원 · <a href="index.html">홈페이지로 돌아가기</a></div></footer>
@@ -86,7 +86,7 @@ function showTool(){
  document.title=(valid?TOOL_TITLES[key]:'건강 자가점검')+' | 바른준한의원';
  requestAnimationFrame(function(){window.scrollTo({top:0,behavior:'instant'});});
 }
-window.addEventListener('hashchange',showTool);showTool();
+window.addEventListener('hashchange',showTool);showTool();(function(){var b=document.getElementById('birth-date'),d=document.getElementById('age-display');if(!b||!d)return;b.max=new Date().toISOString().slice(0,10);b.addEventListener('change',function(){if(!b.value)return;var bd=new Date(b.value+'T00:00:00'),n=new Date(),tm=(n.getFullYear()-bd.getFullYear())*12+(n.getMonth()-bd.getMonth())-(n.getDate()<bd.getDate()?1:0);d.textContent=tm<0?'오늘 이후 날짜는 입력할 수 없습니다.':'오늘 기준 만 '+Math.floor(tm/12)+'세 '+(((tm%12)+12)%12)+'개월입니다. (만 2세~18세)';});})();
 var DISCLAIMER='이 결과는 자가점검용 참고 정보이며 진단이 아닙니다. 정확한 평가는 의료진 진료가 필요합니다.';
 var TOOLS={
 menopause:{max:44,labels:['없음','약간','중간','심함','매우 심함'],items:['안면홍조·발한(얼굴이 달아오르거나 땀이 남)','가슴 두근거림','수면 문제(잠들기 어렵거나 자주 깸)','우울감','예민함','불안·초조','피로감','성생활 불편','배뇨 불편','질 건조감','관절·근육 불편'],bands:[[4,'거의 없음'],[8,'경미한 편'],[16,'중간 정도'],[44,'심한 편']]},
@@ -192,10 +192,10 @@ function normCdf(z){var t=1/(1+0.2316419*Math.abs(z));var d=0.3989423*Math.exp(-
 document.getElementById('growth-form').addEventListener('submit',function(e){e.preventDefault();
 var form=e.target,msg=form.querySelector('.msg'),result=form.querySelector('.result');
 var sex=form.querySelector('input[name="sex"]:checked');
-var y=Number(document.getElementById('age-y').value),m=Number(document.getElementById('age-m').value),h=Number(document.getElementById('height').value);
+var bv=document.getElementById('birth-date').value,bd=bv?new Date(bv+'T00:00:00'):null,now=new Date(),tm=bd&&!isNaN(bd)?(now.getFullYear()-bd.getFullYear())*12+(now.getMonth()-bd.getMonth())-(now.getDate()<bd.getDate()?1:0):NaN,y=Math.floor(tm/12),m=((tm%12)+12)%12,h=Number(document.getElementById('height').value);var ad=document.getElementById('age-display');if(ad&&isFinite(tm))ad.textContent='오늘 기준 만 '+y+'세 '+m+'개월입니다. (만 2세~18세)';
 function fail(text){msg.textContent=text;msg.classList.add('show');result.classList.remove('show');}
 if(!sex)return fail('성별을 선택해 주세요.');
-if(document.getElementById('age-y').value===''||document.getElementById('age-m').value===''||!Number.isInteger(y)||!Number.isInteger(m)||m<0||m>11)return fail('만 나이를 년과 개월로 입력해 주세요. 개월은 0부터 11까지 입력할 수 있습니다.');
+if(!bv||!bd||isNaN(bd)||bd>now)return fail('아이 생년월일을 선택해 주세요. 오늘 이후 날짜는 입력할 수 없습니다.');
 var age=y+m/12;
 if(age<2||age>18)return fail('만 2세 0개월부터 만 18세 0개월까지 계산할 수 있습니다. 나이를 확인해 주세요.');
 if(document.getElementById('height').value===''||!isFinite(h)||h<50||h>220)return fail('키를 cm 단위로 입력해 주세요. 입력 가능한 범위는 50cm부터 220cm까지입니다.');
