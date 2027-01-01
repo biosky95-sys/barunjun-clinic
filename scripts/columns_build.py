@@ -679,8 +679,6 @@ def patch_llms(cols: list[dict]) -> None:
 
 
 def main() -> None:
-    from adhd_series import publish_due
-    publish_due(POSTS)
     build_posts()
     cols = [column_info(p) for p in sorted(ROOT.glob("column-*.html"))]
     cols.sort(key=lambda c: (c["pub"], c["file"]), reverse=True)

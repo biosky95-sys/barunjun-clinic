@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>자가평가 | 바른준한의원</title>
+<meta name="description" content="갱년기 증상, 우울감, 스트레스, 화병·울화, 아이 키 백분위 자가점검 도구">
+<style>
+:root{--green:#174f41;--green2:#267a4a;--cream:#f7f3eb;--paper:#fbfaf6;--ink:#24352e;--muted:#68766f;--line:#ddd5c4;--gold:#c9a86a;--red:#b3261e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;word-break:keep-all}
+a{color:inherit;text-decoration:none}.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{background:var(--green);color:#fff;padding:18px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{font-weight:800;font-size:20px;letter-spacing:.02em}.home{font-size:14px;opacity:.92;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px}
+.hero{padding:52px 0 26px;text-align:center}.hero .kicker{color:var(--green2);font-weight:700;letter-spacing:.14em;font-size:13px}.hero h1{margin:10px 0 12px;font-size:clamp(30px,6vw,44px);line-height:1.25;color:var(--green)}.hero p{margin:0 auto;max-width:640px;color:var(--muted)}
+.tabs{position:sticky;top:0;z-index:10;background:rgba(247,243,235,.96);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.tabs a{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;color:var(--green)}.tabs a:hover{background:var(--green);color:#fff}
+main{padding:30px 0 60px}.tool{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,40px);margin:0 0 28px;scroll-margin-top:86px;box-shadow:0 10px 30px rgba(23,79,65,.06)}
+.tool h2{margin:0 0 8px;color:var(--green);font-size:clamp(23px,4.5vw,30px);line-height:1.35}.desc{color:var(--muted);margin:0 0 8px}.source{font-size:13px;color:#8a7a55;margin:0 0 22px}
+.q{border:0;border-top:1px solid #eee5d3;margin:0;padding:18px 0}.q legend{float:left;width:100%;font-weight:700;padding:0;margin-bottom:12px}.q .num{color:var(--gold);margin-right:8px}.opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}.opts label{flex:1 1 104px}.opts input{position:absolute;opacity:0;pointer-events:none}.opts span{display:flex;align-items:center;justify-content:center;min-height:46px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 6px;font-size:14px;cursor:pointer}.opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.opts input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--green2);color:#fff;font-size:17px;font-weight:800;padding:16px;margin-top:24px;cursor:pointer}.btn:hover{background:var(--green)}
+.msg{display:none;margin-top:16px;background:#fdf3e3;border:1px solid #ecd9ae;border-radius:12px;padding:13px 16px;color:#7a5a12}.msg.show{display:block}
+.result{display:none;margin-top:22px;background:#eef5ef;border:1px solid #cfe0d2;border-radius:16px;padding:22px}.result.show{display:block}.score{font-size:clamp(24px,5vw,32px);font-weight:800;color:var(--green);line-height:1.35}.interp{margin:8px 0 0;font-size:17px}.disclaimer{margin:16px 0 0;padding-top:14px;border-top:1px solid #d5e2d6;font-size:14px;color:var(--muted)}
+.crisis{display:none;margin-top:18px;background:#fdecea;border:2px solid var(--red);border-radius:16px;padding:20px;color:#7a1610}.crisis.show{display:block}.crisis strong{font-size:19px}.crisis p{margin:8px 0 0}.crisis .tel{font-size:22px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font-weight:700;margin-bottom:8px}.field input[type=number]{width:100%;font-size:17px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}.sex{display:flex;gap:8px}.sex label{flex:1;font-weight:400;margin:0}.age{display:flex;gap:8px;align-items:center}.age input{flex:1;min-width:0}
+footer{background:var(--green);color:#dfe9e1;padding:34px 0;text-align:center;font-size:14px}footer a{text-decoration:underline}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.opts label{flex-basis:calc(50% - 8px)}.tool{border-radius:18px}.hero{padding-top:38px}}
+ 
+/* Individual health tools and growth report */
+[hidden]{display:none!important}
+body{background:linear-gradient(180deg,#fcf4f5 0,#f7f3eb 380px)}
+.hero{padding:30px 0 18px}.hero .kicker{color:#a63659}.hero h1{color:#65273b;font-size:clamp(28px,5.5vw,41px)}.hero p{font-size:14px}
+.tool{scroll-margin-top:20px;background:#fff;border-color:#efdce1;margin:0 auto 20px;max-width:780px}
+.tool h2{color:#65273b}.tool .desc{font-size:16px}
+.tool .source{color:#75616b;font-size:13px}.tool .source a{text-decoration:underline;text-underline-offset:3px}
+.q .num{color:#a63659}.q{border-top-color:#f2e4e8}.opts span{border-color:#ecd5dd}.opts input:checked+span{background:#a72d4e;border-color:#a72d4e}.opts input:focus-visible+span{outline-color:#a72d4e}
+.btn{background:linear-gradient(100deg,#c13c62,#a52e51);box-shadow:0 5px 14px #a52e5120}.btn:hover{background:#8f2848}.btn:focus-visible,.back-list:focus-visible,.tool-menu a:focus-visible{outline:3px solid #90314c;outline-offset:3px}
+.tool-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px auto 30px;max-width:780px}
+.tool-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border:1px solid #ecc7d3;background:#fff;border-radius:14px;color:#7b2e47;font-weight:750}
+.tool-menu a:hover{background:#fce9ef}.tool-menu a:last-child{grid-column:1/-1}
+.back-list{display:inline-flex;align-items:center;color:#9c3151;font-size:14px;font-weight:750;padding:10px 0}.tool-nav{max-width:780px;margin:0 auto 4px}
+main{padding:8px 0 50px}.result{background:#fff4f7;border-color:#efcbd6}.score{color:#872c4b}.disclaimer{border-color:#edc9d5}
+.growth-result{background:#fff;border:1px solid #e9c5d1;border-radius:16px;padding:clamp(14px,4vw,24px)}
+.growth-eyebrow{color:#a63659;font-size:12px;font-weight:800;letter-spacing:.08em}
+.growth-context{color:#76636a;font-size:14px;margin:6px 0 16px}
+.growth-top{background:linear-gradient(110deg,#fcf1f4,#f9e5ec);border-radius:14px;padding:18px;text-align:center;color:#872c4b}
+.growth-top span{display:block;font-size:14px;font-weight:650}.growth-top strong{font-size:clamp(34px,9vw,52px);line-height:1.2;display:block;margin:4px 0}
+.growth-top small{display:block;color:#755261;font-size:14px}
+.growth-scale{margin:28px 0 16px}.growth-scale-title{font-size:14px;font-weight:750;color:#63374a;margin:0 0 30px}
+.growth-track{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#ead2dc 0 3%,#f1dce6 3% 25%,#e8d0dd 25% 50%,#d9b9d0 50% 75%,#cda7bf 75% 97%,#bb8ba8 97%);border:1px solid #dbb8c7}
+.growth-marker{position:absolute;top:50%;width:17px;height:17px;border:3px solid #fff;background:#922b50;border-radius:50%;box-shadow:0 0 0 2px #922b50;transform:translate(-50%,-50%)}
+.growth-marker:before{content:'내 위치';position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:750;font-size:11px;color:#8b294c}
+.growth-axis{display:flex;justify-content:space-between;color:#886b77;font-size:11px;margin-top:7px}
+.growth-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:20px 0 6px}.growth-stats div{background:#f9f5f6;border:1px solid #efe2e7;border-radius:10px;padding:10px 4px;text-align:center}.growth-stats span{display:block;font-size:11px;color:#765b66}.growth-stats b{font-size:clamp(14px,4vw,20px);color:#66334a;white-space:nowrap}
+.growth-note{margin:14px 0 0;font-size:14px;color:#6f5762}.growth-note a{font-weight:750;text-decoration:underline}
+.growth-result .interp{font-size:15px}
+.result-detail{margin-top:18px;color:#49363e}
+.result-detail h3{font-size:16px;color:#65273b;margin:16px 0 4px}
+.result-detail p{margin:0 0 12px;font-size:16px}
+.result-detail a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.tool{padding:18px 14px}.hero{padding:22px 0 12px}.tool-menu{grid-template-columns:1fr}.tool-menu a:last-child{grid-column:auto}.growth-result{padding:12px}.growth-stats{gap:5px}.growth-stats span{font-size:10px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html">바른준한의원</a><a class="home" href="index.html">홈으로</a></div></header>
+<section class="hero"><div class="wrap"><div class="kicker">SELF CHECK · 바른준한의원</div><h1 id="check-heading">건강 자가점검</h1><p>회원가입 없이 이용하세요. 입력한 답변은 이 브라우저에서만 계산되며 서버에 보내거나 저장하지 않습니다.</p></div></section>
+<main><div class="wrap"><nav class="tool-nav" id="tool-nav" hidden><a class="back-list" href="self-check.html">← 다른 검사 선택</a></nav><nav class="tool-menu" id="tool-menu" aria-label="자가점검 도구 선택"><a href="#menopause">갱년기증후군 자가진단 <span aria-hidden="true">→</span></a><a href="#depression">우울감 자가점검 <span aria-hidden="true">→</span></a><a href="#stress">스트레스 지수 <span aria-hidden="true">→</span></a><a href="#hwabyeong">화병·울화 체크 <span aria-hidden="true">→</span></a><a href="#growth">우리 아이 키, 상위 몇 %? <span aria-hidden="true">→</span></a></nav>
+<section class="tool" id="menopause" hidden><h2>갱년기증후군 자가진단</h2><p class="desc">최근 증상이 어느 정도인지 문항마다 골라 주세요. 각 문항은 0점(없음)부터 4점(매우 심함)까지입니다.</p><p class="source">출처: Menopause Rating Scale(MRS) 방식</p><form data-tool="menopause" novalidate><div class="qs"></div><button class="btn" type="submit">결과 보기</button><div class="msg" role="alert"></div><div class="result" aria-live="polite"></div></form></section>
+<section class="tool" id="depression" hidden><h2>우울감 자가점검</h2><p class="desc">최근 2주 동안 아래 증상이 얼마나 자주 있었는지 골라 주세요.</p><p class="source">출처: Patient Health Questionnaire-9(PHQ-9) 방식</p><form data-tool="depression" novalidate><div class="qs"></div><button class="btn" type="submit">결과 보기</button><div class="msg" role="alert"></div><div class="crisis" role="alert"><strong>지금 많이 힘드시다면 혼자 견디지 마세요.</strong><p>자살예방 상담전화 <span class="tel">109</span> (365일 24시간)에서 상담받을 수 있습니다. 긴급한 위험이 있다면 <span class="tel">119</span>에 연락해 주세요.</p></div><div class="result" aria-live="polite"></div></form></section>
+<section class="tool" id="stress" hidden><h2>스트레스 지수</h2><p class="desc">최근 한 달 동안 아래와 같이 느낀 적이 얼마나 자주 있었는지 골라 주세요.</p><p class="source">출처: Perceived Stress Scale(PSS-10) 방식</p><form data-tool="stress" novalidate><div class="qs"></div><button class="btn" type="submit">결과 보기</button><div class="msg" role="alert"></div><div class="result" aria-live="polite"></div></form></section>
+<section class="tool" id="hwabyeong" hidden><h2>화병·울화 체크</h2><p class="desc">평소 아래 증상이 어느 정도인지 골라 주세요. 각 문항은 0점(없음)부터 3점(심함)까지입니다.</p><p class="source">화병·울화 관련 불편을 살피는 자체 체크리스트입니다. 우울감은 <a href="#depression">우울감 자가점검</a>에서 살펴볼 수 있습니다.</p><form data-tool="hwabyeong" novalidate><div class="qs"></div><button class="btn" type="submit">결과 보기</button><div class="msg" role="alert"></div><div class="result" aria-live="polite"></div></form></section>
+<section class="tool" id="growth" hidden><h2>아이 키 백분위 계산기</h2><p class="desc">성별, 생년월일, 키를 입력하면 오늘 기준 만 나이를 자동 계산해 동일 성별·월령 아이 가운데 현재 키가 어느 정도인지 간편하게 추정합니다. 만 2세 0개월부터 만 18세 0개월까지 이용할 수 있습니다.</p><p class="source">간편 추정용: 연령별 중앙값과 표준편차를 월령에 맞춰 보간하고 정규분포로 계산합니다. 공식 월령별 LMS 계산과 차이가 날 수 있습니다. <a href="https://knhanes.kdca.go.kr/knhanes/grtcht/main.do" target="_blank" rel="noopener noreferrer">질병관리청 공식 성장도표·측정 계산기 ↗</a></p>
+<form id="growth-form" novalidate><div class="grid">
+<div class="field"><label>성별</label><div class="sex opts"><label><input type="radio" name="sex" value="boy"><span>남자</span></label><label><input type="radio" name="sex" value="girl"><span>여자</span></label></div></div>
+<div class="field"><label for="height">키(cm)</label><input id="height" type="number" inputmode="decimal" min="50" max="220" step="0.1" placeholder="예: 138.5"></div>
+<div class="field"><label for="birth-date">아이 생년월일</label><input id="birth-date" type="date" aria-describedby="age-display" style="width:100%;font-size:17px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)"><p id="age-display" style="margin:8px 0 0;color:#68766f;font-size:14px">생년월일을 선택하면 오늘 기준 만 나이를 자동으로 계산합니다. (만 2세~18세)</p></div>
+</div><button class="btn" type="submit">백분위 계산하기</button><div class="msg" role="alert"></div><div class="result" aria-live="polite"></div></form></section>
+</div></main>
+<footer><div class="wrap">바른준한의원 · <a href="index.html">홈페이지로 돌아가기</a></div></footer>
+<script>
+var TOOL_TITLES={menopause:'갱년기증후군 자가진단',depression:'우울감 자가점검',stress:'스트레스 지수',hwabyeong:'화병·울화 체크',growth:'우리 아이 키 성장 백분위'};
+function showTool(){
+ var key=location.hash.slice(1),valid=Object.prototype.hasOwnProperty.call(TOOL_TITLES,key);
+ document.querySelectorAll('.tool').forEach(function(el){el.hidden=!valid||el.id!==key;});
+ document.getElementById('tool-menu').hidden=valid;
+ document.getElementById('tool-nav').hidden=!valid;
+ document.getElementById('check-heading').textContent=valid?TOOL_TITLES[key]:'건강 자가점검';
+ document.title=(valid?TOOL_TITLES[key]:'건강 자가점검')+' | 바른준한의원';
+ requestAnimationFrame(function(){window.scrollTo({top:0,behavior:'instant'});});
+}
+window.addEventListener('hashchange',showTool);showTool();(function(){var b=document.getElementById('birth-date'),d=document.getElementById('age-display');if(!b||!d)return;b.max=new Date().toISOString().slice(0,10);b.addEventListener('change',function(){if(!b.value)return;var bd=new Date(b.value+'T00:00:00'),n=new Date(),tm=(n.getFullYear()-bd.getFullYear())*12+(n.getMonth()-bd.getMonth())-(n.getDate()<bd.getDate()?1:0);d.textContent=tm<0?'오늘 이후 날짜는 입력할 수 없습니다.':'오늘 기준 만 '+Math.floor(tm/12)+'세 '+(((tm%12)+12)%12)+'개월입니다. (만 2세~18세)';});})();
+var DISCLAIMER='이 결과는 자가점검용 참고 정보이며 진단이 아닙니다. 정확한 평가는 의료진 진료가 필요합니다.';
+var TOOLS={
+menopause:{max:44,labels:['없음','약간','중간','심함','매우 심함'],items:['안면홍조·발한(얼굴이 달아오르거나 땀이 남)','가슴 두근거림','수면 문제(잠들기 어렵거나 자주 깸)','우울감','예민함','불안·초조','피로감','성생활 불편','배뇨 불편','질 건조감','관절·근육 불편'],bands:[[4,'거의 없음'],[8,'경미한 편'],[16,'중간 정도'],[44,'심한 편']]},
+depression:{max:27,labels:['전혀 없음','며칠','일주일 이상','거의 매일'],items:['일이나 여가 활동을 하는 데 흥미나 즐거움이 줄어듦','기분이 가라앉거나, 우울하거나, 절망감이 듦','잠들기 어렵거나 자주 깨거나, 반대로 너무 많이 잠','피곤하고 기운이 없음','입맛이 없거나 반대로 너무 많이 먹음','자신이 실패자라고 느끼거나 자신·가족을 실망시켰다고 느낌','신문을 읽거나 텔레비전을 보는 것 같은 일에 집중하기 어려움','다른 사람이 알아챌 만큼 움직임이나 말이 느려지거나, 반대로 안절부절못함','차라리 죽는 것이 낫겠다고 생각하거나 자신을 해칠 생각을 함'],bands:[[4,'최소 수준'],[9,'가벼운 편'],[14,'중간 정도'],[19,'중간-심한 편'],[27,'심한 편']]},
+stress:{max:40,labels:['전혀 없음','거의 없음','때때로','자주','매우 자주'],reverse:[3,4,6,7],items:['예상하지 못한 일이 생겨 당황한 적이 있다','삶에서 중요한 일들을 통제할 수 없다고 느낀 적이 있다','초조하거나 스트레스를 받는다고 느낀 적이 있다','개인적인 문제들을 잘 처리할 수 있다고 느낀 적이 있다','일이 내 뜻대로 잘 풀려가고 있다고 느낀 적이 있다','해야 할 일들을 다 해낼 수 없을 것 같다고 느낀 적이 있다','일상에서 짜증나는 일들을 잘 다스릴 수 있었던 적이 있다','모든 일이 잘 통제되고 있다고 느낀 적이 있다','내가 통제할 수 없는 일 때문에 화가 난 적이 있다','어려움이 너무 많이 쌓여 극복할 수 없을 것 같다고 느낀 적이 있다'],bands:[[13,'낮은 편'],[26,'중간 정도'],[40,'높은 편']]},
+hwabyeong:{max:30,labels:['없음','약간','중간','심함'],items:['가슴이 답답하고 열감이 느껴짐','한숨을 자주 쉼','목이나 가슴에 무언가 뭉친 듯한 느낌','억울함이나 분노를 참는 일이 많음','얼굴이나 상체에 열감이 오름','소화가 잘 안 되거나 명치가 답답함','두통이나 어지럼','잠들기 어렵거나 자주 깸','예민하고 짜증이 잘 남','쉽게 피로함'],bands:[[9,'가벼운 편'],[19,'중간 정도'],[30,'높은 편']]}
+};
+var RESULT_DETAILS={
+  "menopause": [
+    [
+      "이번 응답에서는 갱년기에 겹쳐 나타날 수 있는 불편이 전반적으로 적었습니다.",
+      "한 문항이라도 유독 불편했다면 생리 주기 변화와 함께 언제 시작됐는지 적어 보세요."
+    ],
+    [
+      "일부 증상이 느껴지는 구간입니다. 총점이 낮더라도 밤에 자주 깨거나 열감이 반복되면 일상에 영향을 줄 수 있습니다.",
+      "열감이나 땀이 나는 시간, 밤에 깬 횟수, 최근 생리 변화 중 해당하는 내용을 기록해 보세요."
+    ],
+    [
+      "여러 불편이 겹치거나 일부 증상이 두드러지게 느껴질 수 있습니다.",
+      "수면과 낮 활동에 어떤 지장이 있는지, 마지막 생리 시기와 복용 중인 약을 정리해 진료 때 알려 주세요."
+    ],
+    [
+      "이번 응답에서 증상 부담이 크게 나타났습니다. 갱년기에 흔한 증상도 다른 원인과 겹칠 수 있습니다.",
+      "가장 힘든 증상과 시작 시점, 수면이나 일상에 미치는 영향을 정리해 의료진과 상담하세요."
+    ]
+  ],
+  "hwabyeong": [
+    [
+      "이번 응답에서는 울화와 함께 나타날 수 있는 몸과 마음의 불편이 전반적으로 적었습니다.",
+      "답답함이나 긴장이 생긴 날에는 어떤 상황이었고 얼마나 오래 지속됐는지 살펴보세요."
+    ],
+    [
+      "답답함, 열감, 긴장, 수면 불편 같은 항목 중 일부가 반복되거나 두드러졌을 수 있습니다.",
+      "불편을 느낀 상황과 몸의 반응, 잠이나 식사에 생긴 변화를 함께 기록해 보세요. 반복되거나 일상에 지장이 생기면 상담해 보세요."
+    ],
+    [
+      "이번 응답에서는 여러 항목의 불편이 크거나 겹쳐 나타났습니다. 가슴 답답함이나 소화 불편에는 여러 원인이 있을 수 있습니다.",
+      "언제 시작됐고 어떤 상황에서 심해지는지, 신체 증상과 기분 변화를 함께 알려 주고 의료진과 상의하세요. 우울감이나 흥미 저하가 있다면 우울감 자가점검도 이용할 수 있습니다."
+    ]
+  ],
+  "depression": [
+    [
+      "최근 2주 동안 보고한 증상의 빈도가 전반적으로 낮았습니다.",
+      "총점과 별개로 계속 마음에 걸리는 증상이 있거나 일상에 지장이 있다면 상담해 보세요."
+    ],
+    [
+      "최근 2주 동안 일부 증상이 며칠씩 있었을 수 있습니다.",
+      "기분과 흥미, 수면, 식욕이 평소와 어떻게 다른지 살펴보세요. 증상이 이어지거나 일에 집중하기 어려워지면 의료진과 상의하세요."
+    ],
+    [
+      "최근 2주 동안 여러 증상이 겹치거나 일부 증상이 자주 있었을 수 있습니다.",
+      "기분 저하나 흥미 감소가 시작된 시점과 일, 관계, 일상에 어떤 변화가 있었는지 정리해 상담을 받아 보세요."
+    ],
+    [
+      "이번 응답에서는 여러 증상이 자주 나타났을 가능성이 있습니다. 일상을 유지하는 데 드는 부담도 함께 살펴볼 필요가 있습니다.",
+      "수면, 식사, 출근·등교, 대인관계 중 어려워진 부분을 정리하고 가까운 시일 안에 의료진과 상담하세요."
+    ],
+    [
+      "이번 응답에서는 증상의 빈도가 높았습니다. 혼자 감당하기 어려울 만큼 지치는지, 기본적인 일상이 어려워졌는지 확인이 필요합니다.",
+      "가능한 한 빨리 의료진과 상담하세요. 예약이나 방문이 힘들다면 믿을 수 있는 사람에게 동행이나 연락을 부탁해도 좋습니다."
+    ]
+  ],
+  "stress": [
+    [
+      "최근 한 달 동안 느낀 부담이 상대적으로 낮게 나타났습니다.",
+      "부담이 컸던 날에 도움이 된 휴식, 생활 리듬, 주변의 지원이 무엇이었는지 살펴보세요."
+    ],
+    [
+      "최근 한 달 동안 예상 밖의 일이나 감당하기 벅찬 상황에서 부담을 느꼈을 수 있습니다.",
+      "부담이 커지는 상황과 수면, 집중력, 짜증의 변화를 기록해 보세요. 조정할 수 있는 일정 한 가지나 도움을 부탁할 일을 정해 보세요."
+    ],
+    [
+      "최근 한 달 동안 감당하기 벅차거나 상황을 조절하기 어렵다고 느낀 경험이 점수에 많이 반영됐습니다.",
+      "휴식을 취해도 회복이 어렵거나 수면·업무·관계에 지장이 지속된다면 의료진이나 정신건강 전문가와 상의하세요."
+    ]
+  ]
+};
+Object.keys(TOOLS).forEach(function(key){
+var tool=TOOLS[key],form=document.querySelector('form[data-tool="'+key+'"]'),box=form.querySelector('.qs');
+tool.items.forEach(function(item,i){
+var fs=document.createElement('fieldset');fs.className='q';
+var html='<legend><span class="num">'+(i+1)+'.</span>'+item+'</legend><div class="opts">';
+tool.labels.forEach(function(label,v){html+='<label><input type="radio" name="'+key+'-'+i+'" value="'+v+'"><span>'+v+'점 · '+label+'</span></label>';});
+fs.innerHTML=html+'</div>';box.appendChild(fs);});
+form.addEventListener('submit',function(e){e.preventDefault();
+var msg=form.querySelector('.msg'),result=form.querySelector('.result'),total=0,missing=[],last=0;
+tool.items.forEach(function(_,i){var sel=form.querySelector('input[name="'+key+'-'+i+'"]:checked');
+if(!sel){missing.push(i+1);}else{var v=Number(sel.value);if(i===tool.items.length-1)last=v;if(tool.reverse&&tool.reverse.indexOf(i)>-1)v=(tool.labels.length-1)-v;total+=v;}});
+if(missing.length){msg.textContent=missing.join(', ')+'번 문항에 답해 주세요. 모든 문항에 답해야 결과를 계산할 수 있습니다.';msg.classList.add('show');result.classList.remove('show');return;}
+msg.classList.remove('show');
+var bandIndex=tool.bands.findIndex(function(band){return total<=band[0];});
+var band=tool.bands[bandIndex][1],detail=RESULT_DETAILS[key][bandIndex];
+result.innerHTML='<div class="score">총점 '+total+'점 / '+tool.max+'점 · '+band+'</div>'+
+ '<div class="result-detail"><h3>결과의 의미</h3><p>'+detail[0]+'</p>'+
+ '<h3>다음에 확인할 점</h3><p>'+detail[1]+'</p></div>'+
+ '<p class="disclaimer">'+DISCLAIMER+'</p>';
+result.classList.add('show');
+if(key==='depression'){form.querySelector('.crisis').classList.toggle('show',last>=1);}
+result.scrollIntoView({behavior:'smooth',block:'nearest'});});
+});
+var GROWTH={boy:{median:[87.3,95.6,103.0,109.9,116.0,121.8,127.6,133.1,138.7,145.0,152.0,159.4,165.4,169.3,171.5,172.7,173.6],sd:[3.2,3.6,4.0,4.4,4.7,5.0,5.3,5.7,6.1,6.8,7.4,7.6,7.2,6.5,6.0,5.8,5.8]},girl:{median:[86.0,94.5,102.0,109.0,115.0,120.8,126.5,132.2,138.3,145.1,151.0,155.5,158.5,160.2,161.0,161.4,161.6],sd:[3.1,3.5,3.9,4.3,4.6,5.0,5.4,5.8,6.3,6.7,6.5,6.0,5.7,5.5,5.5,5.5,5.5]}};
+function normCdf(z){var t=1/(1+0.2316419*Math.abs(z));var d=0.3989423*Math.exp(-z*z/2);var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
+document.getElementById('growth-form').addEventListener('submit',function(e){e.preventDefault();
+var form=e.target,msg=form.querySelector('.msg'),result=form.querySelector('.result');
+var sex=form.querySelector('input[name="sex"]:checked');
+var bv=document.getElementById('birth-date').value,bd=bv?new Date(bv+'T00:00:00'):null,now=new Date(),tm=bd&&!isNaN(bd)?(now.getFullYear()-bd.getFullYear())*12+(now.getMonth()-bd.getMonth())-(now.getDate()<bd.getDate()?1:0):NaN,y=Math.floor(tm/12),m=((tm%12)+12)%12,h=Number(document.getElementById('height').value);var ad=document.getElementById('age-display');if(ad&&isFinite(tm))ad.textContent='오늘 기준 만 '+y+'세 '+m+'개월입니다. (만 2세~18세)';
+function fail(text){msg.textContent=text;msg.classList.add('show');result.classList.remove('show');}
+if(!sex)return fail('성별을 선택해 주세요.');
+if(!bv||!bd||isNaN(bd)||bd>now)return fail('아이 생년월일을 선택해 주세요. 오늘 이후 날짜는 입력할 수 없습니다.');
+var age=y+m/12;
+if(age<2||age>18)return fail('만 2세 0개월부터 만 18세 0개월까지 계산할 수 있습니다. 나이를 확인해 주세요.');
+if(document.getElementById('height').value===''||!isFinite(h)||h<50||h>220)return fail('키를 cm 단위로 입력해 주세요. 입력 가능한 범위는 50cm부터 220cm까지입니다.');
+msg.classList.remove('show');
+var data=GROWTH[sex.value],idx=Math.min(age-2,16),lo=Math.floor(idx),frac=idx-lo,hi=Math.min(lo+1,16);
+var median=data.median[lo]+(data.median[hi]-data.median[lo])*frac;
+var sd=data.sd[lo]+(data.sd[hi]-data.sd[lo])*frac;
+var p3=median-1.8808*sd,p97=median+1.8808*sd;
+var pct=Math.max(0.1,Math.min(99.9,normCdf((h-median)/sd)*100));
+var top=100-pct;
+function pctText(v){return v<1?'1% 미만':v>99?'99% 초과':'약 '+Math.round(v)+'%';}
+var percentileLabel=pct<1?'1백분위 미만':pct>99?'99백분위 초과':'약 '+Math.round(pct)+'백분위';
+var marker=Math.max(2,Math.min(98,pct));
+var position=pct<3
+ ? '간편 추정에서 3백분위 미만입니다. 만 나이와 키를 다시 확인한 뒤 공식 성장도표에 표시해 보세요. 공식 도표에서도 3백분위 미만이라면 이전 측정 기록을 가지고 소아청소년과에서 성장 속도를 확인해 보세요.'
+ : pct>97
+ ? '간편 추정에서 97백분위보다 높습니다. 또래보다 큰 편이며 가족의 키나 사춘기 시기에 따라 차이가 날 수 있습니다. 최근 갑자기 키가 빠르게 늘었거나 사춘기 변화가 이르다고 느끼면 소아청소년과에 상담해 보세요.'
+ : '현재 키가 3~97백분위 사이에 있습니다. 이 구간에서도 성장곡선이 이전보다 계속 아래로 이동하거나 키가 자라는 속도가 줄었다면 소아청소년과에서 성장 기록을 확인해 보세요.';
+var extra='<div class="result-detail">'+
+ '<h3>백분위와 표 읽는 법</h3><p>이 화면은 지금 키가 같은 성별·월령의 아이들과 비교해 어디에 있는지 보여 줍니다. 예를 들어 25백분위라면 같은 성별·월령 아이 100명 중 약 25명이 이보다 작거나 비슷한 키라는 뜻입니다. 표의 3·50·97백분위는 각각 낮은 쪽, 가운데, 높은 쪽 위치의 키 추정값입니다.</p>'+
+ '<h3>우리 아이의 현재 위치</h3><p>'+position+'</p>'+
+ '<h3>다음 측정에서 비교할 점</h3><p>학교 건강검진이나 영유아검진 기록에서 측정 날짜와 키를 찾아 오늘 결과와 함께 적어 두세요. 집에서 잴 때는 신발을 벗고 평평한 바닥에서 똑바로 선 상태로, 가능하면 같은 기구와 비슷한 시간대에 재세요. 날짜가 다른 기록을 공식 성장도표에 찍어 보면 비슷한 백분위 곡선을 따라가는지, 곡선이 위아래로 이동하는지 살펴볼 수 있습니다.</p>'+
+ '<h3>상담할 때 가져갈 기록</h3><p>측정 날짜가 있는 키·체중 기록과 부모 키, 사춘기 변화가 시작된 시기를 알려 주세요. 의료진은 나이와 사춘기 발달을 함께 살피며, 필요하면 성장 속도를 평가합니다. 같은 백분위에 있는 아이도 사춘기 시기와 앞으로 자라는 속도는 다를 수 있어 현재 값만으로 최종 키를 예측하기는 어렵습니다.</p>'+
+ '<p><a href="https://pedsendo.org/patient-resource/short-stature/">소아내분비학회 성장 해설</a></p></div>';
+result.innerHTML='<div class="growth-result"><span class="growth-eyebrow">HEIGHT CHECK · 성장 위치 리포트</span><p class="growth-context">'+(sex.value==='boy'?'남아':'여아')+' · 만 '+y+'세 '+m+'개월 · 현재 키 '+h.toFixed(1)+'cm</p><div class="growth-top"><span>같은 나이·성별 기준</span><strong>상위 '+pctText(top)+'</strong><small>'+percentileLabel+'</small></div><div class="growth-scale"><p class="growth-scale-title">백분위 분포에서의 현재 위치</p><div class="growth-track" role="img" aria-label="'+percentileLabel+' 위치"><span class="growth-marker" style="left:'+marker+'%" aria-hidden="true"></span></div><div class="growth-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div><div class="growth-stats"><div><span>3백분위 추정</span><b>'+p3.toFixed(1)+'cm</b></div><div><span>50백분위 추정</span><b>'+median.toFixed(1)+'cm</b></div><div><span>97백분위 추정</span><b>'+p97.toFixed(1)+'cm</b></div></div><p class="growth-note">표시된 수치는 간편 추정값입니다. 공식 월령별 결과와 다를 수 있으며 건강 이상이나 최종 성인 키를 판단하지 않습니다. 한 번의 키보다 꾸준한 성장 추이가 중요합니다.</p>'+extra+'<p class="disclaimer"><a href="https://knhanes.kdca.go.kr/knhanes/grtcht/main.do" target="_blank" rel="noopener noreferrer">질병관리청 공식 성장도표로 확인하기 ↗</a></p></div>';
+result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'});});
+</script>
+<script src="topic-detail.js" defer></script></body>
+</html>

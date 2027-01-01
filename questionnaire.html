@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바른준한의원 한약 상담 문진표</title>
+<meta name="description" content="바른준한의원 한약 상담 문진표">
+<style>
+:root{--green:#267a4a;--dark:#214b35;--mint:#edf8f1;--cream:#f7f3ea;--ink:#303b35;--muted:#627168;--line:#dfe8e1;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(160deg,var(--dark),var(--green));color:#fff;padding:34px 20px 30px;text-align:center}
+header .clinic{letter-spacing:.35em;font-size:13px;color:#f2dfae;margin:0 0 8px}
+header h1{margin:0;font-size:clamp(24px,6vw,34px);line-height:1.35}
+main{max-width:720px;margin:0 auto;padding:22px 16px 56px}
+.intro,.step,.done{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;box-shadow:0 8px 24px rgba(33,75,53,.07)}
+.intro{margin-bottom:18px}
+.intro p{margin:0 0 10px}
+.intro p:last-child{margin-bottom:0;color:var(--muted)}
+.progress-wrap{margin:4px 2px 14px}
+.progress-text{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:7px}
+.progress{height:9px;background:#e4ede6;border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;width:20%;background:var(--green);border-radius:99px;transition:width .35s ease}
+.step{display:none}
+.step.active{display:block}
+.step h2{margin:0 0 6px;font-size:22px;color:var(--dark)}
+.step-desc{margin:0 0 8px;font-weight:700}
+.q{padding:20px 0 4px;border-top:1px solid var(--line);margin-top:16px}
+.q:first-of-type{border-top:0;margin-top:4px}
+.q legend,.q>label{display:block;font-weight:700;font-size:17px;margin:0 0 12px;padding:0}
+fieldset.q{border:0;min-width:0;margin-left:0;margin-right:0}.q legend{float:left;width:100%}.q legend+*{clear:both}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.opt{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fbfdfb;border-radius:99px;padding:10px 15px;cursor:pointer;font-size:16px;max-width:100%}
+.opt input{width:19px;height:19px;accent-color:var(--green);flex:0 0 auto;margin:0}
+.opt:has(input:checked){background:var(--mint);border-color:var(--green);color:var(--dark);font-weight:700}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;font:inherit;font-size:16px;background:#fbfdfb;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.consent-text{background:var(--mint);border-radius:12px;padding:16px 18px;margin:0 0 16px;white-space:pre-line}
+.nav{display:flex;gap:11px;margin-top:26px}
+button{font:inherit;font-weight:700;border-radius:13px;padding:15px 22px;cursor:pointer;border:1.5px solid var(--green)}
+.prev{background:#fff;color:var(--dark);flex:0 0 auto}
+.next,.submit{background:var(--green);color:#fff;flex:1}
+button:disabled{opacity:.55;cursor:wait}
+.error{display:none;background:#fff3f1;border:1px solid #efc4bc;color:#8c3a2d;border-radius:12px;padding:14px 16px;margin-top:18px}
+.done{display:none;text-align:center;padding:52px 24px}
+.done .mark{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--mint);color:var(--green);font-size:34px;line-height:64px}
+.done h2{color:var(--dark);margin:0 0 10px;font-size:25px}
+.done p{color:var(--muted);margin:0}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 34px}
+@media(max-width:520px){main{padding:16px 12px 44px}.intro,.step{padding:20px 16px;border-radius:15px}.opt{padding:10px 13px;font-size:15.5px}.nav button{padding:15px 14px}header{padding:28px 16px 24px}}
+</style>
+</head>
+<body>
+<header><p class="clinic">바른준한의원</p><h1>한약 상담 문진표</h1></header>
+<main>
+<section class="intro" id="intro">
+<p><strong>해당 사항이 없으면 건너뛰셔도 좋습니다.</strong></p>
+<p>해당하는 항목을 클릭해 선택해 주세요. 이름은 본명을 쓰지 않으셔도 됩니다(닉네임 가능). 적기 어려운 내용은 진료 시 말씀하셔도 됩니다. 제출하신 내용은 상담 준비 목적으로만 사용합니다.</p>
+</section>
+<div class="progress-wrap" id="progressWrap"><div class="progress-text"><span id="stepLabel"></span><span id="stepCount"></span></div><div class="progress" role="progressbar" aria-label="문진표 진행 단계" aria-valuemin="1" aria-valuemax="5" id="progress"><div class="progress-bar" id="progressBar"></div></div></div>
+<form id="form" novalidate><div id="steps"></div>
+<div class="error" id="error" role="alert"></div>
+<div class="nav" id="nav"><button type="button" class="prev" id="prevBtn">이전</button><button type="button" class="next" id="nextBtn">다음</button><button type="submit" class="submit" id="submitBtn" hidden>제출하기</button></div>
+</form>
+<section class="done" id="done"><div class="mark">✓</div><h2>문진표가 접수되었습니다</h2><p>작성해 주셔서 감사합니다. 제출하신 내용은 상담 준비 목적으로만 사용합니다.</p></section>
+</main>
+<footer>바른준한의원</footer>
+<script>
+var ENDPOINT='https://script.google.com/macros/s/AKfycbwESwCeQi2F2FDikrdExsHNZmOZzYns0XdAKQJQuOOckAYGrSt9n2og9WaiAosezV-A/exec';
+var SECTIONS=[
+{title:'신상·주요 증상',desc:'해당 사항이 없으면 건너뛰셔도 좋습니다.',qs:[
+['성함 (본명 아니어도 됩니다)','text',null,'성함(본명 아니어도 됩니다)'],['나이(만)','text'],['키(cm)','text'],['체중(kg)','text'],['주요 증상 또는 상담 목적','textarea']]},
+{title:'복용 중인 약·알레르기',desc:'해당 사항이 없으면 건너뛰셔도 좋습니다.',qs:[
+['복용 중인 약','checkbox','없음|혈압약|당뇨약|고지혈증약|갑상선약|항우울·불안약|수면제|피임약|기타'],
+['약 이름·용량·복용 기간 (아시는 만큼)','text',null,'약 이름이나 복용 목적'],
+['알레르기 (약·음식 등)','checkbox','없음|모름|있음','알레르기(약·한약·음식)'],
+['알레르기 약·음식 이름과 증상','text',null,'알레르기 원인·나타난 증상']]},
+{title:'평소 몸 상태',qs:[
+['입맛','radio','좋음|보통|없음'],
+['식사량','radio','많음|보통|적음'],
+['소화','checkbox','불편 없음|잘 체함|더부룩함|가스가 참|트림이 잦음|복통|속쓰림|신물이 올라옴|메스꺼움|구토|조금만 먹어도 배가 부름|식후 바로 눕고 싶음|배고픔을 참기 어려움'],
+['최근 체중','radio','증가|감소|변화 없음'],
+['대변','checkbox','보통 변|딱딱한 변·변비|무른 변·설사|찬 것을 먹으면 설사함|하루만 못 봐도 불편함|변을 봐도 남은 느낌'],
+['대변 하루 몇 회','text'],
+['소변','checkbox','불편 없음|자주 봄|보고 나도 시원하지 않음|소변 때문에 밤에 깸'],
+['수면','checkbox','잘 잠|잠들기 어려움|자주 깸|너무 일찍 깸|꿈이 많음|자도 피곤함'],
+['추위와 더위','checkbox','추위를 잘 탐|더위를 잘 탐|찬 바람이 싫음|얼굴이 달아오름|손이 차가움|발이 차가움|아랫배가 차가움|겨울에 양말을 신고 잠'],
+['땀','checkbox','많음|보통|적음|조금만 움직여도 땀이 남|잘 때 식은땀이 남'],
+['땀을 흘린 뒤','radio','개운함|평소와 같음|기운이 빠짐'],
+['갈증과 건조함','checkbox','잦은 갈증|입안 건조|입술 건조|피부 건조'],
+['물 선호','radio','따뜻한 물|찬물|상관없음'],
+['가슴과 마음','checkbox','두근거림|가슴 답답함|한숨을 자주 쉼|잘 놀람|불안함|해당사항 없음'],
+['머리와 목','checkbox','이마 쪽 두통|옆머리 두통|뒷머리 두통|어지러움|뒷목·어깨 결림|비염|편도가 자주 부음|목에 뭔가 걸린 느낌|구내염이 자주 생김|해당사항 없음'],
+['붓기','radio','없음|있음'],
+['붓는 곳','text'],
+['붓기 - 주로 언제','radio','아침|저녁|종일']]},
+{title:'월경과 임신·수유',desc:'해당 사항이 없으면 건너뛰셔도 좋습니다.',qs:[
+['월경 주기','radio','규칙적|불규칙|주기가 짧다|주기가 길다|건너뜀|폐경|해당 없음'],
+['월경통','radio','없음|참을 만함|약이 필요함|일상생활 어려움'],
+['현재 임신 중이신가요?','radio','예|아니요','임신 여부'],
+['현재 수유 중이신가요?','radio','예|아니요','모유 수유']]},
+{title:'개인정보 동의',qs:[
+['개인정보 수집·이용 동의','consent','동의합니다']]}
+];
+var stepsEl=document.getElementById('steps');
+SECTIONS.forEach(function(sec,si){
+ var s=document.createElement('section');s.className='step';
+ var h=document.createElement('h2');h.textContent=sec.title;s.appendChild(h);
+ if(sec.desc){var d=document.createElement('p');d.className='step-desc';d.textContent=sec.desc;s.appendChild(d);}
+ sec.qs.forEach(function(q,qi){
+  var name='q'+si+'_'+qi;
+  if(q[1]==='text'||q[1]==='textarea'){
+   var wrap=document.createElement('div');wrap.className='q';
+   var lab=document.createElement('label');lab.htmlFor=name;lab.textContent=q[0];wrap.appendChild(lab);
+   var inp=document.createElement(q[1]==='text'?'input':'textarea');
+   if(q[1]==='text')inp.type='text';
+   inp.id=name;inp.name=name;inp.dataset.label=q[3]||q[0];inp.dataset.kind=q[1];
+   wrap.appendChild(inp);s.appendChild(wrap);
+  }else{
+   var fs=document.createElement('fieldset');fs.className='q';
+   var lg=document.createElement('legend');lg.textContent=q[0];fs.appendChild(lg);
+   if(q[1]==='consent'){
+    var ct=document.createElement('p');ct.className='consent-text';
+    ct.textContent='제출하신 건강정보는 상담 준비 목적으로만 사용하며, 상담 종료 후 파기합니다.\n\n ';
+    fs.appendChild(ct);
+   }
+   var opts=document.createElement('div');opts.className='opts';
+   q[2].split('|').forEach(function(opt){
+    var l=document.createElement('label');l.className='opt';
+    var i=document.createElement('input');
+    i.type=(q[1]==='checkbox')?'checkbox':'radio';
+    i.name=name;i.value=opt;i.dataset.label=q[3]||q[0];i.dataset.kind=q[1];
+    l.appendChild(i);l.appendChild(document.createTextNode(opt));opts.appendChild(l);
+   });
+   fs.appendChild(opts);s.appendChild(fs);
+  }
+ });
+ stepsEl.appendChild(s);
+});
+var current=0,stepEls=stepsEl.children;
+var prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn'),submitBtn=document.getElementById('submitBtn');
+function show(n){
+ current=Math.max(0,Math.min(SECTIONS.length-1,n));
+ for(var i=0;i<stepEls.length;i++)stepEls[i].classList.toggle('active',i===current);
+ document.getElementById('stepLabel').textContent=SECTIONS[current].title;
+ document.getElementById('stepCount').textContent=(current+1)+' / '+SECTIONS.length+'페이지';
+ document.getElementById('progressBar').style.width=((current+1)/SECTIONS.length*100)+'%';
+ document.getElementById('progress').setAttribute('aria-valuenow',current+1);
+ prevBtn.style.visibility=current===0?'hidden':'visible';
+ nextBtn.hidden=current===SECTIONS.length-1;
+ submitBtn.hidden=current!==SECTIONS.length-1;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+prevBtn.addEventListener('click',function(){show(current-1);});
+nextBtn.addEventListener('click',function(){show(current+1);});
+show(0);
+document.getElementById('form').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var error=document.getElementById('error');error.style.display='none';
+ var answers={},order=[];
+ SECTIONS.forEach(function(sec){sec.qs.forEach(function(q){order.push(q[3]||q[0]);});});
+ order.forEach(function(label){answers[label]=[];});
+ var fields=document.querySelectorAll('#form [data-label]');
+ fields.forEach(function(f){
+  if(f.dataset.kind==='text'||f.dataset.kind==='textarea'){
+   var v=f.value.trim();if(v)answers[f.dataset.label].push(v);
+  }else if(f.checked){answers[f.dataset.label].push(f.value);}
+ });
+ if(!answers['개인정보 수집·이용 동의'].length){
+  error.textContent='개인정보 수집·이용 동의에 체크해 주세요.';error.style.display='block';return;
+ }
+ var payload={};
+ order.forEach(function(label){if(answers[label].length)payload[label]=answers[label];});
+ submitBtn.disabled=true;submitBtn.textContent='제출 중입니다…';
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({answers:payload})})
+ .then(function(r){return r.json();})
+ .then(function(res){
+  if(!res||res.ok!==true)throw new Error('submit failed');
+  document.getElementById('form').style.display='none';
+  document.getElementById('intro').style.display='none';
+  document.getElementById('progressWrap').style.display='none';
+  document.getElementById('done').style.display='block';
+  window.scrollTo({top:0});
+ })
+ .catch(function(){
+  submitBtn.disabled=false;submitBtn.textContent='제출하기';
+  error.textContent='제출에 실패했습니다. 인터넷 연결을 확인하신 뒤 다시 제출해 주세요.';
+  error.style.display='block';
+ });
+});
+</script>
+<script src="topic-detail.js" defer></script></body>
+</html>
