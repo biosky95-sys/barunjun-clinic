@@ -70,12 +70,12 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 34px}
 var ENDPOINT='https://script.google.com/macros/s/AKfycbwESwCeQi2F2FDikrdExsHNZmOZzYns0XdAKQJQuOOckAYGrSt9n2og9WaiAosezV-A/exec';
 var SECTIONS=[
 {title:'신상·주요 증상',desc:'해당 사항이 없으면 건너뛰셔도 좋습니다.',qs:[
-['성함 (본명 아니어도 됩니다)','text'],['나이(만)','text'],['키(cm)','text'],['체중(kg)','text'],['주요 증상 또는 상담 목적','textarea']]},
+['성함 (본명 아니어도 됩니다)','text',null,'성함(본명 아니어도 됩니다)'],['나이(만)','text'],['키(cm)','text'],['체중(kg)','text'],['주요 증상 또는 상담 목적','textarea']]},
 {title:'복용 중인 약·알레르기',desc:'해당 사항이 없으면 건너뛰셔도 좋습니다.',qs:[
 ['복용 중인 약','checkbox','없음|혈압약|당뇨약|고지혈증약|갑상선약|항우울·불안약|수면제|피임약|기타'],
-['약 이름·용량·복용 기간 (아시는 만큼)','text'],
-['알레르기 (약·음식 등)','checkbox','없음|모름|있음'],
-['알레르기 약·음식 이름과 증상','text']]},
+['약 이름·용량·복용 기간 (아시는 만큼)','text',null,'약 이름이나 복용 목적'],
+['알레르기 (약·음식 등)','checkbox','없음|모름|있음','알레르기(약·한약·음식)'],
+['알레르기 약·음식 이름과 증상','text',null,'알레르기 원인·나타난 증상']]},
 {title:'평소 몸 상태',qs:[
 ['입맛','radio','좋음|보통|없음'],
 ['식사량','radio','많음|보통|적음'],
@@ -98,8 +98,8 @@ var SECTIONS=[
 {title:'월경과 임신·수유',desc:'해당 사항이 없으면 건너뛰셔도 좋습니다.',qs:[
 ['월경 주기','radio','규칙적|불규칙|주기가 짧다|주기가 길다|건너뜀|폐경|해당 없음'],
 ['월경통','radio','없음|참을 만함|약이 필요함|일상생활 어려움'],
-['현재 임신 중이신가요?','radio','예|아니요'],
-['현재 수유 중이신가요?','radio','예|아니요']]},
+['현재 임신 중이신가요?','radio','예|아니요','임신 여부'],
+['현재 수유 중이신가요?','radio','예|아니요','모유 수유']]},
 {title:'개인정보 동의',qs:[
 ['개인정보 수집·이용 동의','consent','동의합니다']]}
 ];
@@ -115,7 +115,7 @@ SECTIONS.forEach(function(sec,si){
    var lab=document.createElement('label');lab.htmlFor=name;lab.textContent=q[0];wrap.appendChild(lab);
    var inp=document.createElement(q[1]==='text'?'input':'textarea');
    if(q[1]==='text')inp.type='text';
-   inp.id=name;inp.name=name;inp.dataset.label=q[0];inp.dataset.kind=q[1];
+   inp.id=name;inp.name=name;inp.dataset.label=q[3]||q[0];inp.dataset.kind=q[1];
    wrap.appendChild(inp);s.appendChild(wrap);
   }else{
    var fs=document.createElement('fieldset');fs.className='q';
@@ -130,7 +130,7 @@ SECTIONS.forEach(function(sec,si){
     var l=document.createElement('label');l.className='opt';
     var i=document.createElement('input');
     i.type=(q[1]==='checkbox')?'checkbox':'radio';
-    i.name=name;i.value=opt;i.dataset.label=q[0];i.dataset.kind=q[1];
+    i.name=name;i.value=opt;i.dataset.label=q[3]||q[0];i.dataset.kind=q[1];
     l.appendChild(i);l.appendChild(document.createTextNode(opt));opts.appendChild(l);
    });
    fs.appendChild(opts);s.appendChild(fs);
@@ -159,7 +159,7 @@ document.getElementById('form').addEventListener('submit',function(ev){
  ev.preventDefault();
  var error=document.getElementById('error');error.style.display='none';
  var answers={},order=[];
- SECTIONS.forEach(function(sec){sec.qs.forEach(function(q){order.push(q[0]);});});
+ SECTIONS.forEach(function(sec){sec.qs.forEach(function(q){order.push(q[3]||q[0]);});});
  order.forEach(function(label){answers[label]=[];});
  var fields=document.querySelectorAll('#form [data-label]');
  fields.forEach(function(f){
