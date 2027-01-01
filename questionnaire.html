@@ -122,7 +122,7 @@ SECTIONS.forEach(function(sec,si){
    var lg=document.createElement('legend');lg.textContent=q[0];fs.appendChild(lg);
    if(q[1]==='consent'){
     var ct=document.createElement('p');ct.className='consent-text';
-    ct.textContent='제출하신 내용은 한약 상담 준비 목적으로만 사용하며, 상담이 끝난 뒤에는 지체 없이 삭제합니다.\n\n동의하지 않으시면 제출하지 않으셔도 되며, 진료 시 직접 말씀하셔도 됩니다.';
+    ct.textContent='제출하신 건강정보는 상담 준비 목적으로만 사용하며, 상담 종료 후 파기합니다.\n\n ';
     fs.appendChild(ct);
    }
    var opts=document.createElement('div');opts.className='opts';
