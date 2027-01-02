@@ -42,3 +42,5 @@ if(footer&&footer.parentNode){footer.parentNode.insertBefore(wrap,footer);}else{
 })();
 
 (function(){var s=document.querySelectorAll('.bjx');for(var i=1;i<s.length;i++){if(s[i].parentNode)s[i].parentNode.removeChild(s[i]);}})();
+
+(function(){var a=document.querySelectorAll('a[href*="19168003"]');for(var i=0;i<a.length;i++){a[i].href='https://pubmed.ncbi.nlm.nih.gov/19116803/';var h=a[i].closest('.paper');if(h){var t=h.querySelector('h3');if(t)t.textContent='Acupuncture for treating menopausal hot flushes: a systematic review';}}})();
