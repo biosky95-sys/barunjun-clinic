@@ -40,3 +40,5 @@ var wrap=document.createElement('div');wrap.innerHTML=html;
 var footer=document.querySelector('footer');
 if(footer&&footer.parentNode){footer.parentNode.insertBefore(wrap,footer);}else{main.appendChild(wrap);}
 })();
+
+(function(){var s=document.querySelectorAll('.bjx');for(var i=1;i<s.length;i++){if(s[i].parentNode)s[i].parentNode.removeChild(s[i]);}})();
